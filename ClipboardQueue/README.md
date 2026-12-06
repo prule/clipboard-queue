@@ -63,8 +63,10 @@ swaps the popover body for a list picker.
   something outside the app parks the queue" note.
 - `Capture on copy` appends externally copied text to the active list.
 - Global hot keys via the Carbon API (no Accessibility permission needed):
-  `⌃⌥→` skip, `⌃⌥←` back, `⌃⌥C` open the main window. In-app menu equivalents:
-  `⌘]`, `⌘[`, `⌘R`, `⌘0`.
+  `⌃⌥→` next item, `⌃⌥←` back, `⌃⌥C` open the main window. In-app menu
+  equivalents: `⌘]`, `⌘[`, `⌘R`, `⌘0`. `⌃⌥→` and `⌘]` act like the primary
+  button: while parked they resume on the current item instead of skipping
+  it (`hotkey-resumes-current`). `Skip` and the popover `→` always move on.
 - Lists persist to `~/.clipboardqueue/lists.json`. A first launch seeds one
   list, `Sample quotes` (8 items, cursor at 01). An existing save file is never
   overwritten or migrated — to get fresh starter content, quit, delete

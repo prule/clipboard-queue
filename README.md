@@ -52,12 +52,13 @@ git commit -am "Add greeting"
 git log --oneline --graph --all
 ```
 
-On stage, focus the terminal and alternate `⌘V`, Return, `⌃⌥→` — or put the
-queue in the menu bar and click `→` between steps. The counter in the menu bar
+On stage, focus the terminal and alternate `⌘V`, Return, `⌃⌥→` — or click
+**Next item** in the menu-bar popover between steps. The counter in the menu bar
 (`3/8`) shows how far through you are at a glance. If you copy something else
 mid-demo, say a URL from the browser, the queue parks instead of overwriting
-it. Click **Resume** (in the window or the menu-bar popover) to put the same
-step back on the clipboard; `⌃⌥→` would resume on the *next* step instead.
+it. Press `⌃⌥→` (or click **Resume**) and the same step goes back on the
+clipboard, so nothing is skipped. To skip a step on purpose, use **Skip** in
+the window or `→` in the popover.
 
 Each item is a single line, so put a multi-line snippet on one line (join
 shell commands with `&&` or `;`), or split it into several items.

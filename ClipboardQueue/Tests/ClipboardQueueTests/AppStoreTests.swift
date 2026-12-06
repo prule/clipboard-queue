@@ -185,6 +185,41 @@ struct AppStoreTests {
         #expect(store.primaryButtonLabel == "Next item")
     }
 
+    @Test("Parked at the end of a list, the primary action resumes on the last item")
+    func resumeAtEnd() {
+        let h = Harness(); defer { h.cleanUp() }
+        h.save([list(["a", "b"], cursor: 1)])
+        let store = h.makeStore()
+        store.endBehaviour = .stop
+        store.advance()
+        #expect(!store.running)
+        h.userCopies("mine")
+        store.pollPasteboard()
+
+        store.togglePaste()
+        #expect(store.running)
+        #expect(store.cursor == 1)
+        #expect(h.clipboard == "b")
+
+        store.togglePaste()
+        #expect(!store.running)
+        #expect(store.statusNote == "Finished — end of list")
+    }
+
+    @Test("Skipping from parked moves to the next item and resumes")
+    func skipFromParked() {
+        let h = Harness(); defer { h.cleanUp() }
+        h.save([list(["a", "b", "c"], cursor: 1)])
+        let store = h.makeStore()
+        h.userCopies("mine")
+        store.pollPasteboard()
+
+        store.advance()
+        #expect(store.running)
+        #expect(store.cursor == 2)
+        #expect(h.clipboard == "c")
+    }
+
     @Test("Capture on copy appends the copied text and still parks")
     func captureOnCopy() {
         let h = Harness(); defer { h.cleanUp() }
