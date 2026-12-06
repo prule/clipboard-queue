@@ -28,6 +28,9 @@ so running them never touches your lists, clipboard or settings. Views, the
 menu-bar popover and the global hot keys are not covered; check those by
 running the app.
 
+CI (`.github/workflows/test.yml`) builds the app bundle and runs `swift test`
+on a macOS runner for every pull request and every push to `main`.
+
 ## What's implemented
 
 **Main window (design 1a)** — fixed 1000×640, light appearance.
