@@ -44,7 +44,7 @@ on a macOS runner for every pull request and every push to `main`.
   progress bar, and the `Next item ⌃⌥→` / `Back` / `Skip` / `Reset` controls
   with the end-behaviour note.
 - Item list: zero-padded numbers, per-state colours, accent-tinted current row
-  with a 3px inset accent bar, `ON CLIPBOARD` / `PASTED` tags. Clicking a row
+  with a 3px inset accent bar, `ON CLIPBOARD` / `DONE` tags. Clicking a row
   jumps the queue to it. Auto-scrolls to keep the current item visible.
 - Status bar: live queue state (`Queue holds the clipboard`, `Parked — you
   copied something else`, `Finished — end of list`) · `⌃⌥→ skip · ⌃⌥← back`.
@@ -88,7 +88,9 @@ swaps the popover body for a list picker.
   need a `CGEventTap` and Accessibility permission, and we decided against it
   (`openspec/changes/drop-paste-interception-ui`). The app instead owns the
   clipboard and you advance it yourself: paste, then `⌃⌥→`. All UI copy was
-  re-worded to match, so no surface claims to watch for pastes. Reversing this
+  re-worded to match, so no surface claims to watch for pastes — including the
+  item list, where the design's `pasted` row tag reads `DONE`
+  (`relabel-pasted-row-tag`). Reversing this
   decision needs its own proposal.
 - **The seeded content deliberately no longer matches the mock.** The design
   shows five lists and a 20-item `Demo — Q3 signups` of invented signups —

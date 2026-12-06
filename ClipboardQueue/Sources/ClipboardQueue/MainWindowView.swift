@@ -352,7 +352,7 @@ private struct ItemRow: View {
                 .truncationMode(.tail)
                 .frame(maxWidth: .infinity, alignment: .leading)
 
-            Text(isCurrent ? "on clipboard" : (isDone ? "pasted" : ""))
+            Text(isCurrent ? "on clipboard" : (isDone ? "done" : ""))
                 .font(Theme.ui(10, .medium))
                 .tracking(em: 0.04, size: 10)
                 .textCase(.uppercase)
