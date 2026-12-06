@@ -85,6 +85,10 @@ rules:
   tasks:
     - Break tasks into chunks of max 2 hours.
     - Order tasks so the app still builds and launches after each one.
-    - End with a task that verifies the change by running the app
+    - Add or update tests in `ClipboardQueue/Tests/ClipboardQueueTests/` for
+      any behaviour change in `AppStore` or the models, using `Harness` so
+      tests never touch the real save file, clipboard or defaults.
+    - End with a task that runs `swift test` in `ClipboardQueue/`, then verifies
+      the change by running the app
       (`./ClipboardQueue/build.sh && open "ClipboardQueue/build/Clipboard Queue.app"`),
-      since there is no test target yet.
+      since views, the popover and hot keys have no automated tests.

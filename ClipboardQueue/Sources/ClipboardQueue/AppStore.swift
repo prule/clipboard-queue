@@ -29,8 +29,12 @@ final class AppStore: ObservableObject {
     @Published var endBehaviour: EndBehaviour = .stop { didSet { persistSettings() } }
     @Published var density: Density = .comfortable { didSet { persistSettings() } }
 
+    private let persistence: Persistence
+    private let pasteboard: NSPasteboard
+    private let defaults: UserDefaults
+
     private var pasteboardWatcher: Timer?
-    private var lastChangeCount: Int = NSPasteboard.general.changeCount
+    private var lastChangeCount: Int
     /// The string we most recently put on the pasteboard, so we can tell our
     /// own writes apart from the user's copies.
     private var ownedText: String?
@@ -39,16 +43,26 @@ final class AppStore: ObservableObject {
 
     // MARK: - Lifecycle
 
-    init() {
+    /// The defaults are the real app's. Tests pass a temporary save file, a
+    /// private pasteboard and a scratch defaults suite so they never touch the
+    /// user's lists or clipboard, and drive `pollPasteboard()` themselves.
+    init(persistence: Persistence = .standard,
+         pasteboard: NSPasteboard = .general,
+         defaults: UserDefaults = .standard,
+         watchPasteboard: Bool = true) {
+        self.persistence = persistence
+        self.pasteboard = pasteboard
+        self.defaults = defaults
+        self.lastChangeCount = pasteboard.changeCount
         loadSettings()
-        if let saved = Persistence.loadLists() {
+        if let saved = persistence.loadLists() {
             lists = saved
         } else {
             lists = Seed.lists()
-            Persistence.saveLists(lists)
+            persistence.saveLists(lists)
         }
         selectedListID = lists.first?.id
-        startWatchingPasteboard()
+        if watchPasteboard { startWatchingPasteboard() }
         if running { writeCurrentToPasteboard() }
     }
 
@@ -213,7 +227,7 @@ final class AppStore: ObservableObject {
     func writeCurrentToPasteboard() {
         guard running, let l = activeList, l.items.indices.contains(l.cursor) else { return }
         let text = l.items[l.cursor].text
-        let pb = NSPasteboard.general
+        let pb = pasteboard
         pb.clearContents()
         pb.setString(text, forType: .string)
         ownedText = text
@@ -228,8 +242,8 @@ final class AppStore: ObservableObject {
 
     /// A change we didn't make means the user copied something: park the queue
     /// (keeping our place) rather than fighting them for the clipboard.
-    private func pollPasteboard() {
-        let pb = NSPasteboard.general
+    func pollPasteboard() {
+        let pb = pasteboard
         guard pb.changeCount != lastChangeCount else { return }
         lastChangeCount = pb.changeCount
         let text = pb.string(forType: .string)
@@ -245,37 +259,49 @@ final class AppStore: ObservableObject {
 
     // MARK: - Persistence
 
-    private func persistLists() { Persistence.saveLists(lists) }
+    private func persistLists() { persistence.saveLists(lists) }
 
     private func persistSettings() {
-        let d = UserDefaults.standard
+        let d = defaults
         d.set(accent.rawValue, forKey: "accent")
         d.set(endBehaviour.rawValue, forKey: "endBehaviour")
         d.set(density.rawValue, forKey: "density")
     }
 
     private func loadSettings() {
-        let d = UserDefaults.standard
-        if let a = d.string(forKey: "accent"), let v = Accent(rawValue: a) { accent = v }
-        if let e = d.string(forKey: "endBehaviour"), let v = EndBehaviour(rawValue: e) { endBehaviour = v }
-        if let s = d.string(forKey: "density"), let v = Density(rawValue: s) { density = v }
+        // Read everything before assigning: each property's didSet saves all
+        // three, so assigning one first would overwrite the others' saved
+        // values with defaults before they were read.
+        let d = defaults
+        let a = d.string(forKey: "accent").flatMap(Accent.init(rawValue:))
+        let e = d.string(forKey: "endBehaviour").flatMap(EndBehaviour.init(rawValue:))
+        let s = d.string(forKey: "density").flatMap(Density.init(rawValue:))
+        if let a { accent = a }
+        if let e { endBehaviour = e }
+        if let s { density = s }
     }
 }
 
-enum Persistence {
-    private static var url: URL {
-        let dir = FileManager.default.homeDirectoryForCurrentUser
-            .appendingPathComponent(".clipboardqueue", isDirectory: true)
-        try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
-        return dir.appendingPathComponent("lists.json")
+struct Persistence {
+    /// Directory holding `lists.json`; created on first access.
+    let directory: URL
+
+    /// `~/.clipboardqueue/lists.json`, the only location the app itself uses.
+    static let standard = Persistence(
+        directory: FileManager.default.homeDirectoryForCurrentUser
+            .appendingPathComponent(".clipboardqueue", isDirectory: true))
+
+    var url: URL {
+        try? FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+        return directory.appendingPathComponent("lists.json")
     }
 
-    static func loadLists() -> [ClipList]? {
+    func loadLists() -> [ClipList]? {
         guard let data = try? Data(contentsOf: url) else { return nil }
         return try? JSONDecoder().decode([ClipList].self, from: data)
     }
 
-    static func saveLists(_ lists: [ClipList]) {
+    func saveLists(_ lists: [ClipList]) {
         guard let data = try? JSONEncoder().encode(lists) else { return }
         try? data.write(to: url, options: .atomic)
     }

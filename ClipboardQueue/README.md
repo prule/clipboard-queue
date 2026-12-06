@@ -13,6 +13,21 @@ open "build/Clipboard Queue.app"
 No Xcode required — the script builds with SwiftPM and assembles the `.app`
 bundle around the executable, then ad-hoc signs it.
 
+## Tests
+
+```bash
+swift test
+```
+
+Swift Testing, run by SwiftPM (the Command Line Tools are enough). The tests
+cover the models, the seed, and `AppStore`'s queue logic: advancing, end of
+list, parking on an outside copy, capture on copy, empty lists, editing and
+persistence. Each test gets its own `AppStore` with a temporary save file, a
+private pasteboard and a scratch defaults suite (`Tests/.../Harness.swift`),
+so running them never touches your lists, clipboard or settings. Views, the
+menu-bar popover and the global hot keys are not covered; check those by
+running the app.
+
 ## What's implemented
 
 **Main window (design 1a)** — fixed 1000×640, light appearance.
@@ -98,4 +113,8 @@ Sources/ClipboardQueue/
   MenuBarView.swift    design 1b
   Sheets.swift         settings + item editor
   HotKeys.swift        Carbon hot-key registration
+Tests/ClipboardQueueTests/
+  Harness.swift        isolated AppStore: temp save file, private pasteboard, scratch defaults
+  ModelsTests.swift    models and seed content
+  AppStoreTests.swift  queue, parking, editing and persistence behaviour
 ```
