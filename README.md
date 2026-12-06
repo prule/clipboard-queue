@@ -7,6 +7,8 @@ clipboard one item at a time. Paste the current item anywhere, press `⌃⌥→`
 and the next item is on the clipboard — so you can walk a list into a form,
 a chat, or a document without switching back and forth to copy each line.
 
+![The Clipboard Queue main window: a three-item list with item 3 on the clipboard, Next item / Back / Skip / Reset controls, and the queue progress bar](docs/images/main-window.webp)
+
 - **Explicit advance.** You move the queue with `⌃⌥→` / `⌃⌥←`, the menu-bar
   popover, or the main window. The app never watches for pastes and needs no
   Accessibility permission.
@@ -50,7 +52,7 @@ clipboard. CI runs the build and tests on every pull request.
 | [`ClipboardQueue/`](ClipboardQueue/) | The app: SwiftPM package, sources, tests, `build.sh`. Its [README](ClipboardQueue/README.md) has the full feature list, shortcuts and deliberate deviations from the design. |
 | [`openspec/`](openspec/) | [OpenSpec](https://github.com/Fission-AI/OpenSpec) specs for app behaviour, archived changes, and project conventions (`config.yaml`). |
 | [`clipboard-queue-app/`](clipboard-queue-app/) | The Claude Design handoff bundle the UI was built from — the visual source of truth. |
-| [`docs/`](docs/) | Notes, e.g. [why devcontainers can't build this app](docs/development-environments.md). |
+| [`docs/`](docs/) | Notes and README images, e.g. [why devcontainers can't build this app](docs/development-environments.md). |
 | [`.github/workflows/`](.github/workflows/) | CI: builds the app and runs `swift test` on macOS. |
 
 ## Contributing
