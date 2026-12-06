@@ -22,12 +22,12 @@ jobs:
       run:
         working-directory: ClipboardQueue
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Show toolchain
         run: swift --version
 
-      - uses: actions/cache@v4
+      - uses: actions/cache@v6
         with:
           path: ClipboardQueue/.build
           key: spm-${{ runner.os }}-${{ hashFiles('ClipboardQueue/Package.swift', 'ClipboardQueue/Sources/**', 'ClipboardQueue/Tests/**') }}
