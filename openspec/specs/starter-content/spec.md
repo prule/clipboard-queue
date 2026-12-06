@@ -1,7 +1,11 @@
 # starter-content Specification
 
 ## Purpose
-TBD - created by archiving change replace-seed-data-with-quotes. Update Purpose after archive.
+What a first launch puts in the lists file: one short list of quotations
+that works as a queue without editing and cannot be mistaken for personal or
+financial data, and the rule that seeding never touches an existing save file.
+Covers the content only — where that file lives is `list-storage-location`, and
+how the queue walks the list is `queue-advance`.
 ## Requirements
 ### Requirement: A first launch creates exactly one starter list
 
