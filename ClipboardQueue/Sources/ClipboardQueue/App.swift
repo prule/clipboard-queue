@@ -134,8 +134,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     private func registerHotKeys() {
         let center = HotKeyCenter.shared
+        // Same action as the primary button, which shows this shortcut: while
+        // parked it resumes on the current item rather than skipping it.
         center.register(id: HotKey.skip, keyCode: kVK_RightArrow, modifiers: HotKey.controlOption) { [weak self] in
-            self?.store.advance()
+            self?.store.togglePaste()
         }
         center.register(id: HotKey.back, keyCode: kVK_LeftArrow, modifiers: HotKey.controlOption) { [weak self] in
             self?.store.back()
@@ -194,7 +196,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         menu.addItem(item)
     }
 
-    @objc private func menuAdvance() { store.advance() }
+    @objc private func menuAdvance() { store.togglePaste() }
     @objc private func menuBack() { store.back() }
     @objc private func menuReset() { store.reset() }
     @objc private func menuOpenWindow() { showMainWindow() }
