@@ -1,0 +1,40 @@
+name: Test
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    # The app needs AppKit and SwiftUI, so only a macOS runner can build it.
+    # Its default Xcode ships Swift 6, which includes Swift Testing.
+    runs-on: macos-15
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: ClipboardQueue
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Show toolchain
+        run: swift --version
+
+      - uses: actions/cache@v4
+        with:
+          path: ClipboardQueue/.build
+          key: spm-${{ runner.os }}-${{ hashFiles('ClipboardQueue/Package.swift', 'ClipboardQueue/Sources/**', 'ClipboardQueue/Tests/**') }}
+          restore-keys: spm-${{ runner.os }}-
+
+      - name: Build the app bundle
+        run: ./build.sh debug
+
+      - name: Run tests
+        run: swift test
