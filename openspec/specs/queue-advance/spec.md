@@ -1,7 +1,12 @@
 # queue-advance Specification
 
 ## Purpose
-TBD - created by archiving change drop-paste-interception-ui. Update Purpose after archive.
+How the queue moves through the active list and when it writes to the system
+clipboard: the user advances it explicitly, an outside copy parks it, and the
+end-of-list setting decides what happens after the last item. The app never
+watches for pastes. Covers behaviour only — how queue state is shown and
+labelled is `queue-status-display`, and where lists are saved is
+`list-storage-location`.
 ## Requirements
 ### Requirement: The queue owns the clipboard while running
 

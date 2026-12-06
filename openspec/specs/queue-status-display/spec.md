@@ -1,7 +1,11 @@
 # queue-status-display Specification
 
 ## Purpose
-TBD - created by archiving change drop-paste-interception-ui. Update Purpose after archive.
+How the main window and the menu-bar popover describe the queue: the primary
+control's label, the status bar, the position counter and the Settings
+explainer. Every surface describes the put-on-clipboard / paste / advance loop
+and none claims to intercept pastes. Covers text only — layout follows the
+handoff design, and the behaviour being described is `queue-advance`.
 ## Requirements
 ### Requirement: No surface promises paste interception
 

@@ -2,9 +2,11 @@ schema: spec-driven
 
 context: |
   Product: Clipboard Queue — a macOS app that holds an ordered list of text
-  items and feeds them to the system clipboard one at a time. Every paste
-  advances the queue, so pasting repeatedly walks the list. Lists can be
-  switched, edited, jumped to by row, and grown by capturing external copies.
+  items and feeds them to the system clipboard one at a time. The user pastes
+  the current item, then advances the queue themselves (primary button, row
+  click, menu items, or the global hot keys ⌃⌥→ / ⌃⌥←). The app never watches
+  for pastes. Lists can be switched, edited, jumped to by row, and grown by
+  capturing external copies.
 
   Tech stack:
     - Swift 6 toolchain, SwiftUI + AppKit, macOS 14+ deployment target.
@@ -16,8 +18,10 @@ context: |
     - Zero third-party dependencies. Keep it that way unless a proposal makes
       the case explicitly.
     - Carbon `RegisterEventHotKey` for global shortcuts, chosen because it needs
-      no Accessibility permission. `CGEventTap` (which does) is the known path
-      for true system-wide ⌘V interception and is not yet implemented.
+      no Accessibility permission. System-wide ⌘V interception (which would
+      need a `CGEventTap` and Accessibility permission) is a deliberate
+      non-goal, decided in the archived `drop-paste-interception-ui` change.
+      Reversing that needs its own proposal.
 
   Source layout (`ClipboardQueue/Sources/ClipboardQueue/`):
     App.swift            @main + AppDelegate: window, status item, popover, hot keys, menus
@@ -33,8 +37,11 @@ context: |
   Design source of truth: `clipboard-queue-app/` is a Claude Design handoff
   bundle. `clipboard-queue-app/project/Clipboard Queue.dc.html` is the hi-fi
   spec (frame 1a = main window, 1b = menu-bar popover), and every colour, size,
-  padding, weight and copy string in the app traces back to it. When a change
-  touches visuals, cite the design or state plainly that it departs from it.
+  padding and weight in the app traces back to it. When a change touches
+  visuals, cite the design or state plainly that it departs from it. Known,
+  deliberate departures: UI copy that promised paste interception was
+  re-worded (`queue-status-display`), and the mock's realistic-looking seed
+  data was replaced with one list of quotations (`starter-content`).
 
   Conventions:
     - All colours and fonts go through `Theme`. No literal hex or bare
@@ -52,9 +59,9 @@ context: |
     - Comments explain why, not what. Match the density of the surrounding file.
 
   Cross-platform: the design notes a future Windows/Linux port (tray menu
-  instead of a menu-bar popover, Ctrl+V, Ctrl+Alt+←/→, per-platform paste hook
-  behind one interface). Nothing is implemented for it yet; don't assume shared
-  abstractions exist.
+  instead of a menu-bar popover, Ctrl+Alt+←/→ hot keys). Its per-platform paste
+  hook no longer applies, since the macOS app does not intercept pastes either.
+  Nothing is implemented for a port yet; don't assume shared abstractions exist.
 
 rules:
   proposal:
