@@ -19,6 +19,49 @@ a chat, or a document without switching back and forth to copy each line.
 
 Native SwiftUI + AppKit, macOS 14 or later, no third-party dependencies.
 
+## Why use it
+
+Anything you'd otherwise type live, in order, in front of people.
+
+**Live coding demos.** Typing commands on stage is slow and error-prone: one
+typo and you're debugging in front of the room instead of telling the story.
+Prepare the commands beforehand as a list, and during the demo each step is
+`⌘V`, then `⌃⌥→` to load the next one. You still decide when each command
+runs — a pasted item carries no newline, so nothing executes until you press
+Return, which leaves you a moment to explain what it's about to do.
+
+**Screen recordings and tutorials.** Viewers don't want to watch you type,
+make a mistake, backspace and try again. With the steps queued up, the
+recording shows each command arriving whole and correct, so it's shorter,
+cleaner and needs less editing. If you lose your place, `⌃⌥←` steps back and
+clicking a row jumps straight to it.
+
+### Example: a Git demo
+
+Create a list called `Git demo` and paste this into **Edit items**, one
+command per line:
+
+```text
+git init demo && cd demo
+echo "# Demo" > README.md
+git add README.md
+git commit -m "First commit"
+git switch -c feature/greeting
+echo "Hello" >> README.md
+git commit -am "Add greeting"
+git log --oneline --graph --all
+```
+
+On stage, focus the terminal and alternate `⌘V`, Return, `⌃⌥→` — or put the
+queue in the menu bar and click `→` between steps. The counter in the menu bar
+(`3/8`) shows how far through you are at a glance. If you copy something else
+mid-demo, say a URL from the browser, the queue parks instead of overwriting
+it. Click **Resume** (in the window or the menu-bar popover) to put the same
+step back on the clipboard; `⌃⌥→` would resume on the *next* step instead.
+
+Each item is a single line, so put a multi-line snippet on one line (join
+shell commands with `&&` or `;`), or split it into several items.
+
 ## Quick start
 
 Requires macOS 14+ and the Xcode Command Line Tools (`xcode-select --install`);
