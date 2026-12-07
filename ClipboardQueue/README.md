@@ -28,8 +28,9 @@ so running them never touches your lists, clipboard or settings. Views, the
 menu-bar popover and the global hot keys are not covered; check those by
 running the app.
 
-CI (`.github/workflows/test.yml`) builds the app bundle and runs `swift test`
-on a macOS runner for every pull request and every push to `main`.
+The `pre-push` hook (`.githooks/pre-push`) builds the app bundle and runs
+`swift test` before every push. There's no CI: GitHub's macOS runners cost
+too many Actions minutes.
 
 ## What's implemented
 
