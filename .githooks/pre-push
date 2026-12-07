@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+# There is no CI: GitHub's macOS runners cost too many Actions minutes, and this app builds only
+# on macOS. This does what the old workflow did — build the app bundle and run the tests —
+# before anything reaches the remote. Enable once per clone: git config core.hooksPath .githooks
+set -euo pipefail
+cd "$(git rev-parse --show-toplevel)/ClipboardQueue"
+./build.sh debug
+swift test

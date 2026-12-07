@@ -13,8 +13,9 @@ context: |
     - Swift Package Manager executable target (`ClipboardQueue/Package.swift`)
       plus a Swift Testing target (`swift test`). Xcode may be installed, but
       the project deliberately has no Xcode project: it must keep building and
-      testing with only the Command Line Tools, and CI uses plain `swift build`
-      / `swift test`, never `xcodebuild`. Build with
+      testing with only the Command Line Tools, and the pre-push hook uses plain
+      `swift build` / `swift test`, never `xcodebuild`. There is no CI
+      (no GitHub macOS runners, to save Actions minutes). Build with
       `./ClipboardQueue/build.sh`, which runs `swift build`, then assembles and
       ad-hoc signs `build/Clipboard Queue.app` around the executable. Never
       propose changes that require an `.xcodeproj` or `xcodebuild`.

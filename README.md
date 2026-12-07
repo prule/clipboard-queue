@@ -1,7 +1,5 @@
 # Clipboard Queue
 
-[![Test](https://github.com/prule/clipboard-queue/actions/workflows/test.yml/badge.svg)](https://github.com/prule/clipboard-queue/actions/workflows/test.yml)
-
 A macOS menu-bar app that holds ordered lists of text and feeds them to the
 clipboard one item at a time. Paste the current item anywhere, press `⌃⌥→`,
 and the next item is on the clipboard — so you can walk a list into a form,
@@ -87,7 +85,9 @@ copied. A first launch creates a `Sample quotes` list; lists are saved to
 
 Run the tests with `swift test` in `ClipboardQueue/`. They use a temporary
 save file and a private pasteboard, so they don't touch your lists or
-clipboard. CI runs the build and tests on every pull request.
+clipboard. There's no CI, to save GitHub Actions minutes on macOS runners.
+Instead, a `pre-push` hook builds the app and runs the tests before every
+push. Enable it once per clone with `git config core.hooksPath .githooks`.
 
 ## Repository layout
 
@@ -97,7 +97,7 @@ clipboard. CI runs the build and tests on every pull request.
 | [`openspec/`](openspec/) | [OpenSpec](https://github.com/Fission-AI/OpenSpec) specs for app behaviour, archived changes, and project conventions (`config.yaml`). |
 | [`clipboard-queue-app/`](clipboard-queue-app/) | The Claude Design handoff bundle the UI was built from — the visual source of truth. |
 | [`docs/`](docs/) | Notes and README images, e.g. [why devcontainers can't build this app](docs/development-environments.md). |
-| [`.github/workflows/`](.github/workflows/) | CI: builds the app and runs `swift test` on macOS. |
+| [`.githooks/`](.githooks/) | `pre-push`: builds the app and runs `swift test` before every push. There is no CI. |
 
 ## Contributing
 
