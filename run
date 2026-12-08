@@ -11,7 +11,8 @@
 #   ./run coverage   swift test with coverage, written to coverage/lcov.info
 #   ./run verify     lint, build the .app, test — the done-check; the pre-push hook runs it
 set -euo pipefail
-cd "$(dirname "$0")/ClipboardQueue"
+self="$(cd "$(dirname "$0")" && pwd)/run"
+cd "$(dirname "$self")/ClipboardQueue"
 
 SWIFT_PATHS=(Package.swift Sources Tests)
 
@@ -40,12 +41,12 @@ case "$cmd" in
     echo "wrote coverage/lcov.info"
     ;;
   verify)
-    "$0" lint
-    "$0" app debug
-    "$0" test
+    "$self" lint
+    "$self" app debug
+    "$self" test
     ;;
   *)
-    sed -n '2,12p' "$0" | sed 's/^# \{0,1\}//'
+    sed -n '2,12p' "$self" | sed 's/^# \{0,1\}//'
     exit 2
     ;;
 esac
