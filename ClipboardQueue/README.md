@@ -28,9 +28,9 @@ so running them never touches your lists, clipboard or settings. Views, the
 menu-bar popover and the global hot keys are not covered; check those by
 running the app.
 
-The `pre-push` hook (`.githooks/pre-push`) builds the app bundle and runs
-`swift test` before every push. There's no CI: GitHub's macOS runners cost
-too many Actions minutes.
+The `pre-push` hook (`.githooks/pre-push`) runs `./run verify` from the repo
+root, which lints, builds the app bundle and runs the tests, before every push.
+There's no CI: GitHub's macOS runners cost too many Actions minutes.
 
 ## What's implemented
 
