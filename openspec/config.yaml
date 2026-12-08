@@ -1,6 +1,11 @@
 schema: spec-driven
 
 context: |
+  Conventions: follow `docs/constitution/` — principles, patterns, technologies,
+  documentation, workflow. Read its five index READMEs before creating artifacts.
+  The stack is technologies/macos-native.md, as written. This block adds only
+  what is specific to this product.
+
   Product: Clipboard Queue — a macOS app that holds an ordered list of text
   items and feeds them to the system clipboard one at a time. The user pastes
   the current item, then advances the queue themselves (primary button, row
@@ -8,19 +13,13 @@ context: |
   for pastes. Lists can be switched, edited, jumped to by row, and grown by
   capturing external copies.
 
-  Tech stack:
-    - Swift 6 toolchain, SwiftUI + AppKit, macOS 14+ deployment target.
-    - Swift Package Manager executable target (`ClipboardQueue/Package.swift`)
-      plus a Swift Testing target (`swift test`). Xcode may be installed, but
-      the project deliberately has no Xcode project: it must keep building and
-      testing with only the Command Line Tools, and the pre-push hook uses plain
-      `swift build` / `swift test`, never `xcodebuild`. There is no CI
-      (no GitHub macOS runners, to save Actions minutes). Build with
-      `./ClipboardQueue/build.sh`, which runs `swift build`, then assembles and
-      ad-hoc signs `build/Clipboard Queue.app` around the executable. Never
-      propose changes that require an `.xcodeproj` or `xcodebuild`.
-    - Zero third-party dependencies. Keep it that way unless a proposal makes
-      the case explicitly.
+  Tech stack (beyond technologies/macos-native.md):
+    - SwiftUI + AppKit in Swift 6 language mode, macOS 14+ deployment target.
+      The package is `ClipboardQueue/Package.swift`; `./run app` (wrapping
+      `ClipboardQueue/build.sh`) assembles and ad-hoc signs
+      `build/Clipboard Queue.app`. `./run verify` is the done-check and the
+      pre-push hook. (Restated because it is easily got wrong: never propose
+      an `.xcodeproj` or `xcodebuild`, and there is no CI.)
     - Carbon `RegisterEventHotKey` for global shortcuts, chosen because it needs
       no Accessibility permission. System-wide ⌘V interception (which would
       need a `CGEventTap` and Accessibility permission) is a deliberate
@@ -92,7 +91,6 @@ rules:
     - Add or update tests in `ClipboardQueue/Tests/ClipboardQueueTests/` for
       any behaviour change in `AppStore` or the models, using `Harness` so
       tests never touch the real save file, clipboard or defaults.
-    - End with a task that runs `swift test` in `ClipboardQueue/`, then verifies
-      the change by running the app
-      (`./ClipboardQueue/build.sh && open "ClipboardQueue/build/Clipboard Queue.app"`),
+    - End with a task that runs `./run verify`, then verifies the change by
+      running the app (`open "ClipboardQueue/build/Clipboard Queue.app"`),
       since views, the popover and hot keys have no automated tests.
