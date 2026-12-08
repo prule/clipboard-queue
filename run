@@ -1,0 +1,52 @@
+#!/usr/bin/env bash
+# Project tasks. Everything runs locally: there is no GitHub Actions CI, because
+# every check needs macOS (CLAUDE.md "Quality gates").
+#
+#   ./run setup      register the git hooks for this clone
+#   ./run build      debug build of the Swift package
+#   ./run app        build "build/Clipboard Queue.app" (pass release or debug; default release)
+#   ./run test       swift test
+#   ./run lint       swift format lint --strict
+#   ./run format     swift format in place
+#   ./run coverage   swift test with coverage, written to coverage/lcov.info
+#   ./run verify     lint, build the .app, test — the done-check; the pre-push hook runs it
+set -euo pipefail
+self="$(cd "$(dirname "$0")" && pwd)/run"
+cd "$(dirname "$self")/ClipboardQueue"
+
+SWIFT_PATHS=(Package.swift Sources Tests)
+
+cmd="${1:-verify}"
+[ $# -gt 0 ] && shift
+
+case "$cmd" in
+  setup)
+    git config core.hooksPath .githooks
+    echo "git hooks enabled (.githooks)"
+    ;;
+  build) swift build "$@" ;;
+  app) ./build.sh "$@" ;;
+  test) swift test "$@" ;;
+  lint) swift format lint --strict --recursive --parallel "${SWIFT_PATHS[@]}" ;;
+  format) swift format --in-place --recursive --parallel "${SWIFT_PATHS[@]}" ;;
+  coverage)
+    swift test --enable-code-coverage
+    mkdir -p ../coverage
+    bin="$(swift build --show-bin-path)"
+    xctest="$(find "$bin" -maxdepth 1 -name '*.xctest' | head -1)"
+    xcrun llvm-cov export -format=lcov \
+      -instr-profile "$bin/codecov/default.profdata" \
+      "$xctest/Contents/MacOS/$(basename "$xctest" .xctest)" \
+      -ignore-filename-regex '(\.build|Tests)/' > ../coverage/lcov.info
+    echo "wrote coverage/lcov.info"
+    ;;
+  verify)
+    "$self" lint
+    "$self" app debug
+    "$self" test
+    ;;
+  *)
+    sed -n '2,12p' "$self" | sed 's/^# \{0,1\}//'
+    exit 2
+    ;;
+esac

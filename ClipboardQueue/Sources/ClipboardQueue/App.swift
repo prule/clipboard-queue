@@ -1,7 +1,7 @@
-import SwiftUI
 import AppKit
 import Carbon.HIToolbox
 import Combine
+import SwiftUI
 
 @main
 struct ClipboardQueueApp: App {
@@ -61,7 +61,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         window.titlebarAppearsTransparent = true
         window.isMovableByWindowBackground = true
         window.backgroundColor = .white
-        window.appearance = NSAppearance(named: .aqua)   // the design is a light-mode spec
+        window.appearance = NSAppearance(named: .aqua)  // the design is a light-mode spec
         window.isReleasedWhenClosed = false
 
         // The design draws its own traffic lights inside the sidebar header.
@@ -108,14 +108,15 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     /// `▤ 4/20` in the accent colour, matching the mock's menu-bar strip.
     private func refreshStatusItem() {
         guard let button = statusItem?.button else { return }
-        let color = store.running
+        let color =
+            store.running
             ? NSColor(Color(hex: store.accent.hex))
             : NSColor(Theme.pausedButton)
         button.attributedTitle = NSAttributedString(
             string: "▤ \(store.counterShort)",
             attributes: [
                 .font: Theme.nsMono(11, .medium),
-                .foregroundColor: color
+                .foregroundColor: color,
             ]
         )
     }
@@ -154,8 +155,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
         let appItem = NSMenuItem()
         let appMenu = NSMenu()
-        appMenu.addItem(withTitle: "About Clipboard Queue",
-                        action: #selector(NSApplication.orderFrontStandardAboutPanel(_:)), keyEquivalent: "")
+        appMenu.addItem(
+            withTitle: "About Clipboard Queue",
+            action: #selector(NSApplication.orderFrontStandardAboutPanel(_:)), keyEquivalent: "")
         appMenu.addItem(.separator())
         appMenu.addItem(withTitle: "Settings…", action: #selector(openSettings), keyEquivalent: ",")
             .target = self

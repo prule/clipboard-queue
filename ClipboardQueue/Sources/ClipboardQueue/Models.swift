@@ -56,7 +56,7 @@ enum Seed {
         "What we do now echoes in eternity.",
         "The best time to plant a tree was twenty years ago.",
         "Begin where you are, with what you have.",
-        "Small steps, taken daily, compound."
+        "Small steps, taken daily, compound.",
     ]
 
     static func lists() -> [ClipList] {

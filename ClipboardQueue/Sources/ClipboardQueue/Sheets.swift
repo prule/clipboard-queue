@@ -22,9 +22,11 @@ struct SettingsSheet: View {
                                 .fill(Color(hex: accent.hex))
                                 .frame(width: 20, height: 20)
                                 .overlay(
-                                    Circle().strokeBorder(Theme.ink.opacity(store.accent == accent ? 0.9 : 0),
-                                                          lineWidth: 2)
-                                        .padding(-3)
+                                    Circle().strokeBorder(
+                                        Theme.ink.opacity(store.accent == accent ? 0.9 : 0),
+                                        lineWidth: 2
+                                    )
+                                    .padding(-3)
                                 )
                         }
                         .buttonStyle(.plain)
@@ -35,10 +37,13 @@ struct SettingsSheet: View {
 
             VStack(alignment: .leading, spacing: 8) {
                 sectionLabel("At the end of a list")
-                Picker("", selection: Binding(
-                    get: { store.endBehaviour },
-                    set: { store.endBehaviour = $0 }
-                )) {
+                Picker(
+                    "",
+                    selection: Binding(
+                        get: { store.endBehaviour },
+                        set: { store.endBehaviour = $0 }
+                    )
+                ) {
                     Text("Stop").tag(EndBehaviour.stop)
                     Text("Loop back to item 01").tag(EndBehaviour.loop)
                 }
@@ -49,10 +54,13 @@ struct SettingsSheet: View {
 
             VStack(alignment: .leading, spacing: 8) {
                 sectionLabel("Row density")
-                Picker("", selection: Binding(
-                    get: { store.density },
-                    set: { store.density = $0 }
-                )) {
+                Picker(
+                    "",
+                    selection: Binding(
+                        get: { store.density },
+                        set: { store.density = $0 }
+                    )
+                ) {
                     Text("Comfortable").tag(Density.comfortable)
                     Text("Compact").tag(Density.compact)
                 }
@@ -62,10 +70,12 @@ struct SettingsSheet: View {
 
             VStack(alignment: .leading, spacing: 4) {
                 sectionLabel("How it works")
-                Text("Clipboard Queue puts one item on the clipboard at a time. Paste it wherever you like, then advance the queue with ⌃⌥→.")
-                    .font(Theme.ui(12))
-                    .foregroundStyle(Theme.label)
-                    .fixedSize(horizontal: false, vertical: true)
+                Text(
+                    "Clipboard Queue puts one item on the clipboard at a time. Paste it wherever you like, then advance the queue with ⌃⌥→."
+                )
+                .font(Theme.ui(12))
+                .foregroundStyle(Theme.label)
+                .fixedSize(horizontal: false, vertical: true)
             }
 
             VStack(alignment: .leading, spacing: 4) {

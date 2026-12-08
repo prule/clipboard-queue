@@ -1,8 +1,6 @@
 #!/usr/bin/env bash
-# There is no CI: GitHub's macOS runners cost too many Actions minutes, and this app builds only
-# on macOS. This does what the old workflow did — build the app bundle and run the tests —
-# before anything reaches the remote. Enable once per clone: git config core.hooksPath .githooks
+# There is no CI: every check needs macOS, and GitHub's macOS runners cost too many Actions
+# minutes. So this is the enforcement point: nothing reaches the remote without passing
+# ./run verify (lint, the app bundle build, the tests). Enable with: ./run setup
 set -euo pipefail
-cd "$(git rev-parse --show-toplevel)/ClipboardQueue"
-./build.sh debug
-swift test
+exec "$(git rev-parse --show-toplevel)/run" verify
