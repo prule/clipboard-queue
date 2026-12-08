@@ -91,8 +91,10 @@ struct PulseDot: View {
             .fill(color)
             .frame(width: size, height: size)
             .opacity(active ? (dim ? 0.35 : 1) : 0.35)
-            .animation(active ? .easeInOut(duration: 0.9).repeatForever(autoreverses: true) : .default,
-                       value: dim)
+            .animation(
+                active ? .easeInOut(duration: 0.9).repeatForever(autoreverses: true) : .default,
+                value: dim
+            )
             .onAppear { dim = true }
     }
 }

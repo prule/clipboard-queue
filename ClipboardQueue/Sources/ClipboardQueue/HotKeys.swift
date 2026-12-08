@@ -19,8 +19,9 @@ final class HotKeyCenter {
 
         var ref: EventHotKeyRef?
         let hotKeyID = EventHotKeyID(signature: signature, id: id)
-        let status = RegisterEventHotKey(UInt32(keyCode), modifiers, hotKeyID,
-                                         GetApplicationEventTarget(), 0, &ref)
+        let status = RegisterEventHotKey(
+            UInt32(keyCode), modifiers, hotKeyID,
+            GetApplicationEventTarget(), 0, &ref)
         if status == noErr {
             refs.append(ref)
         } else {
@@ -32,17 +33,21 @@ final class HotKeyCenter {
         guard !installed else { return }
         installed = true
 
-        var spec = EventTypeSpec(eventClass: OSType(kEventClassKeyboard),
-                                 eventKind: UInt32(kEventHotKeyPressed))
-        InstallEventHandler(GetApplicationEventTarget(), { _, event, _ -> OSStatus in
-            var hkID = EventHotKeyID()
-            let err = GetEventParameter(event, EventParamName(kEventParamDirectObject),
-                                        EventParamType(typeEventHotKeyID), nil,
-                                        MemoryLayout<EventHotKeyID>.size, nil, &hkID)
-            guard err == noErr else { return err }
-            DispatchQueue.main.async { HotKeyCenter.shared.handlers[hkID.id]?() }
-            return noErr
-        }, 1, &spec, nil, nil)
+        var spec = EventTypeSpec(
+            eventClass: OSType(kEventClassKeyboard),
+            eventKind: UInt32(kEventHotKeyPressed))
+        InstallEventHandler(
+            GetApplicationEventTarget(),
+            { _, event, _ -> OSStatus in
+                var hkID = EventHotKeyID()
+                let err = GetEventParameter(
+                    event, EventParamName(kEventParamDirectObject),
+                    EventParamType(typeEventHotKeyID), nil,
+                    MemoryLayout<EventHotKeyID>.size, nil, &hkID)
+                guard err == noErr else { return err }
+                DispatchQueue.main.async { HotKeyCenter.shared.handlers[hkID.id]?() }
+                return noErr
+            }, 1, &spec, nil, nil)
     }
 }
 

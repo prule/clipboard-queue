@@ -1,5 +1,5 @@
-import SwiftUI
 import AppKit
+import SwiftUI
 
 extension Color {
     /// "#0a68d0" / "0a68d0" / "0a68d012" (8-digit = RGBA, matching the design's `accent + "12"` idiom).

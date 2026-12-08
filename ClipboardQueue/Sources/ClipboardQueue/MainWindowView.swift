@@ -102,7 +102,10 @@ private struct ListRow: View {
                         .textFieldStyle(.plain)
                         .font(Theme.ui(13, .medium))
                         .foregroundStyle(isLive ? .white : Theme.inkSoft)
-                        .onSubmit { store.rename(list: list.id, to: draftName); renaming = false }
+                        .onSubmit {
+                            store.rename(list: list.id, to: draftName)
+                            renaming = false
+                        }
                 } else {
                     Text(list.name)
                         .font(Theme.ui(13, .medium))
@@ -127,7 +130,10 @@ private struct ListRow: View {
         .onHover { hovering = $0 }
         .onTapGesture { store.select(list: list) }
         .contextMenu {
-            Button("Rename") { draftName = list.name; renaming = true }
+            Button("Rename") {
+                draftName = list.name
+                renaming = true
+            }
             Button("Delete", role: .destructive) { store.delete(list: list.id) }
                 .disabled(store.lists.count <= 1)
         }
@@ -168,8 +174,10 @@ struct MainPaneView: View {
             Spacer()
             HStack(spacing: 6) {
                 Button("Edit items") { showEditor = true }
-                    .buttonStyle(BorderedButtonStyle(font: Theme.ui(12), vPadding: 4, hPadding: 11,
-                                                     radius: 6, shadow: true))
+                    .buttonStyle(
+                        BorderedButtonStyle(
+                            font: Theme.ui(12), vPadding: 4, hPadding: 11,
+                            radius: 6, shadow: true))
                 Button("Capture on copy") { store.captureOnCopy.toggle() }
                     .buttonStyle(CaptureToggleStyle(on: store.captureOnCopy, accent: store.accentColor))
             }
@@ -273,7 +281,9 @@ struct QueuePanelView: View {
             ProgressBar(value: store.progress, color: store.accentColor)
 
             HStack(spacing: 8) {
-                Button { store.togglePaste() } label: {
+                Button {
+                    store.togglePaste()
+                } label: {
                     HStack(spacing: 7) {
                         Text(store.primaryButtonLabel)
                         // Advancing is manual now, so the hot key is on the control itself.

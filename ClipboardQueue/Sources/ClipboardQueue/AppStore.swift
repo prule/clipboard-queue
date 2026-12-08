@@ -1,6 +1,6 @@
-import SwiftUI
 import AppKit
 import Combine
+import SwiftUI
 
 /// Owns the lists, the queue cursor, and the system clipboard.
 @MainActor
@@ -46,10 +46,12 @@ final class AppStore: ObservableObject {
     /// The defaults are the real app's. Tests pass a temporary save file, a
     /// private pasteboard and a scratch defaults suite so they never touch the
     /// user's lists or clipboard, and drive `pollPasteboard()` themselves.
-    init(persistence: Persistence = .standard,
-         pasteboard: NSPasteboard = .general,
-         defaults: UserDefaults = .standard,
-         watchPasteboard: Bool = true) {
+    init(
+        persistence: Persistence = .standard,
+        pasteboard: NSPasteboard = .general,
+        defaults: UserDefaults = .standard,
+        watchPasteboard: Bool = true
+    ) {
         self.persistence = persistence
         self.pasteboard = pasteboard
         self.defaults = defaults
@@ -185,7 +187,10 @@ final class AppStore: ObservableObject {
     func newList() {
         var name = "New list"
         var n = 2
-        while lists.contains(where: { $0.name == name }) { name = "New list \(n)"; n += 1 }
+        while lists.contains(where: { $0.name == name }) {
+            name = "New list \(n)"
+            n += 1
+        }
         let list = ClipList(name: name, items: [])
         lists.append(list)
         selectedListID = list.id
@@ -208,7 +213,8 @@ final class AppStore: ObservableObject {
     /// Replaces the active list's items from a newline-separated block of text.
     func replaceItems(with text: String) {
         guard let idx = activeIndex else { return }
-        let lines = text
+        let lines =
+            text
             .components(separatedBy: .newlines)
             .map { $0.trimmingCharacters(in: .whitespaces) }
             .filter { !$0.isEmpty }

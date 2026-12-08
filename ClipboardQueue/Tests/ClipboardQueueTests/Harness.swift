@@ -1,5 +1,6 @@
 import AppKit
 import Foundation
+
 @testable import ClipboardQueue
 
 /// An `AppStore` wired to a temporary save file, a private pasteboard and a
@@ -28,8 +29,9 @@ struct Harness {
     }
 
     func makeStore() -> AppStore {
-        AppStore(persistence: persistence, pasteboard: pasteboard,
-                 defaults: defaults, watchPasteboard: false)
+        AppStore(
+            persistence: persistence, pasteboard: pasteboard,
+            defaults: defaults, watchPasteboard: false)
     }
 
     /// The text currently on this harness's pasteboard.

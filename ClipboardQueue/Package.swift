@@ -15,6 +15,6 @@ let package = Package(
             name: "ClipboardQueueTests",
             dependencies: ["ClipboardQueue"],
             path: "Tests/ClipboardQueueTests"
-        )
+        ),
     ]
 )

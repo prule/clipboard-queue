@@ -59,9 +59,11 @@ struct MenuBarView: View {
 
             HStack(spacing: 6) {
                 Button(store.primaryButtonLabel) { store.togglePaste() }
-                    .buttonStyle(FilledButtonStyle(color: store.running ? store.accentColor : Theme.pausedButton,
-                                                   font: Theme.ui(12, .medium),
-                                                   hPadding: 10, radius: 6, expands: true))
+                    .buttonStyle(
+                        FilledButtonStyle(
+                            color: store.running ? store.accentColor : Theme.pausedButton,
+                            font: Theme.ui(12, .medium),
+                            hPadding: 10, radius: 6, expands: true))
                 Button("←") { store.back() }
                     .buttonStyle(BorderedButtonStyle(font: Theme.ui(12), hPadding: 10, radius: 6))
                     .help("Back · ⌃⌥←")
@@ -83,8 +85,10 @@ struct MenuBarView: View {
         .background(Theme.popoverBG)
     }
 
-    private func menuRow(_ title: String, trailing: String, mono: Bool = false,
-                         action: @escaping () -> Void) -> some View {
+    private func menuRow(
+        _ title: String, trailing: String, mono: Bool = false,
+        action: @escaping () -> Void
+    ) -> some View {
         Button(action: action) {
             HStack {
                 Text(title).font(Theme.ui(12)).foregroundStyle(Theme.inkSoft)
