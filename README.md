@@ -5,7 +5,7 @@ clipboard one item at a time. Paste the current item anywhere, press `⌃⌥→`
 and the next item is on the clipboard — so you can walk a list into a form,
 a chat, or a document without switching back and forth to copy each line.
 
-![The Clipboard Queue main window: a three-item list with item 3 on the clipboard, Next item / Back / Skip / Reset controls, and the queue progress bar](docs/images/main-window.webp)
+![The Clipboard Queue main window: the eight-command Git demo list with item 1, git init demo && cd demo, on the clipboard, Next item / Back / Skip / Reset controls, and the queue progress bar](docs/images/main-window.webp)
 
 - **Explicit advance.** You move the queue with `⌃⌥→` / `⌃⌥←`, the menu-bar
   popover, or the main window. The app never watches for pastes and needs no

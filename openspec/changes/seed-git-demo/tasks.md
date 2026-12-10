@@ -12,5 +12,5 @@
 ## 3. Verify on a Mac
 
 - [ ] 3.1 `./run verify` passes.
-- [ ] 3.2 Fresh start: quit the app, move `~/.clipboardqueue/lists.json` aside, relaunch. The sidebar shows `Git demo · 8 items`, every row fits without truncation, and `pbpaste` returns `git init demo && cd demo`.
-- [ ] 3.3 Advance to item 03, take the main-window screenshot, and replace `docs/images/main-window.webp`.
+- [x] 3.2 Fresh start: quit the app, move `~/.clipboardqueue/lists.json` aside, relaunch. The sidebar shows `Git demo · 8 items`, every row fits without truncation, and `pbpaste` returns `git init demo && cd demo`.
+- [x] 3.3 Take the main-window screenshot, and replace `docs/images/main-window.webp`.
