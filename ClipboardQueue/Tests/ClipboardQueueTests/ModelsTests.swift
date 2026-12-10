@@ -27,23 +27,23 @@ struct ModelsTests {
     }
 }
 
-/// `starter-content`: one quotes list that cannot be mistaken for personal or
+/// `starter-content`: one Git demo list that cannot be mistaken for personal or
 /// financial data.
 @Suite("Seed content")
 struct SeedTests {
 
-    @Test("Seeds exactly one list, Sample quotes, with 8 items")
+    @Test("Seeds exactly one list, Git demo, with 8 items")
     func oneList() {
         let lists = Seed.lists()
         #expect(lists.count == 1)
-        #expect(lists[0].name == "Sample quotes")
+        #expect(lists[0].name == "Git demo")
         #expect(lists[0].items.count == 8)
         #expect(lists[0].cursor == 0)
     }
 
-    @Test("No seeded item contains an @ or a digit", arguments: Seed.quotes)
-    func noPersonalLookingData(quote: String) {
-        #expect(!quote.contains("@"))
-        #expect(quote.rangeOfCharacter(from: .decimalDigits) == nil)
+    @Test("No seeded item contains an @ or a digit", arguments: Seed.gitDemo)
+    func noPersonalLookingData(item: String) {
+        #expect(!item.contains("@"))
+        #expect(item.rangeOfCharacter(from: .decimalDigits) == nil)
     }
 }

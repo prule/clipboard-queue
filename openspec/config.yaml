@@ -44,7 +44,7 @@ context: |
   visuals, cite the design or state plainly that it departs from it. Known,
   deliberate departures: UI copy that promised paste interception was
   re-worded (`queue-status-display`), and the mock's realistic-looking seed
-  data was replaced with one list of quotations (`starter-content`).
+  data was replaced with one Git demo list (`starter-content`).
 
   Conventions:
     - All colours and fonts go through `Theme`. No literal hex or bare

@@ -80,7 +80,7 @@ open "build/Clipboard Queue.app"
 
 The app lives in the menu bar (`▤ 1/8`); `⌃⌥C` opens the main window. On
 launch it puts the current item on your clipboard, replacing what you had
-copied. A first launch creates a `Sample quotes` list; lists are saved to
+copied. A first launch creates a `Git demo` list; lists are saved to
 `~/.clipboardqueue/lists.json`.
 
 Run `./run setup` once per clone to enable the git hooks, and `./run verify`

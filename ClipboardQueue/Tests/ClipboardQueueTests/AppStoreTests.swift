@@ -18,9 +18,9 @@ struct AppStoreTests {
         defer { h.cleanUp() }
         let store = h.makeStore()
 
-        #expect(store.lists.map(\.name) == ["Sample quotes"])
+        #expect(store.lists.map(\.name) == ["Git demo"])
         #expect(store.cursor == 0)
-        #expect(h.clipboard == Seed.quotes[0])
+        #expect(h.clipboard == Seed.gitDemo[0])
         let saved = try #require(h.persistence.loadLists())
         #expect(saved == store.lists)
     }
