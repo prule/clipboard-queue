@@ -1,32 +1,41 @@
 #!/usr/bin/env bash
-# Project tasks. Everything runs locally: there is no GitHub Actions CI, because
+# Project tasks: ./run <task>. Everything runs locally: there is no CI, because
 # every check needs macOS (CLAUDE.md "Quality gates").
 #
-#   ./run setup      register the git hooks for this clone
-#   ./run build      debug build of the Swift package
-#   ./run app        build "build/Clipboard Queue.app" (pass release or debug; default release)
-#   ./run test       swift test
-#   ./run lint       swift format lint --strict
-#   ./run format     swift format in place
-#   ./run coverage   swift test with coverage, written to coverage/lcov.info
-#   ./run verify     lint, build the .app, test — the done-check; the pre-push hook runs it
+#   setup      register the git hooks for this clone
+#   dev        build a debug "build/Clipboard Queue.app" and open it
+#   build      build "build/Clipboard Queue.app" (pass debug for a debug build; default release)
+#   test       format in place, lint, swift test
+#   verify     the done-check: check-only lint, build the .app, test; the pre-push hook runs it
+#   lint       swift format lint --strict
+#   format     swift format in place
+#   coverage   swift test with coverage, written to coverage/lcov.info
 set -euo pipefail
 self="$(cd "$(dirname "$0")" && pwd)/run"
 cd "$(dirname "$self")/ClipboardQueue"
 
 SWIFT_PATHS=(Package.swift Sources Tests)
 
-cmd="${1:-verify}"
+task="${1:-help}"
 [ $# -gt 0 ] && shift
 
-case "$cmd" in
+case "$task" in
   setup)
     git config core.hooksPath .githooks
     echo "git hooks enabled (.githooks)"
     ;;
-  build) swift build "$@" ;;
-  app) ./build.sh "$@" ;;
-  test) swift test "$@" ;;
+  dev) ./build.sh debug && open "build/Clipboard Queue.app" ;;
+  build) ./build.sh "$@" ;;
+  test)
+    "$self" format
+    "$self" lint
+    swift test "$@"
+    ;;
+  verify)
+    "$self" lint
+    "$self" build debug
+    swift test
+    ;;
   lint) swift format lint --strict --recursive --parallel "${SWIFT_PATHS[@]}" ;;
   format) swift format --in-place --recursive --parallel "${SWIFT_PATHS[@]}" ;;
   coverage)
@@ -40,13 +49,10 @@ case "$cmd" in
       -ignore-filename-regex '(\.build|Tests)/' > ../coverage/lcov.info
     echo "wrote coverage/lcov.info"
     ;;
-  verify)
-    "$self" lint
-    "$self" app debug
-    "$self" test
-    ;;
+  help) sed -n '2,12p' "$self" | sed 's/^# \{0,1\}//' ;;
   *)
-    sed -n '2,12p' "$self" | sed 's/^# \{0,1\}//'
+    echo "unknown task: $task" >&2
+    "$self" help >&2
     exit 2
     ;;
 esac

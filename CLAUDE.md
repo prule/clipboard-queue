@@ -6,14 +6,14 @@ A macOS menu-bar app that holds an ordered list of text items and feeds them to 
 
 ```bash
 ./run setup      # once per clone: registers .githooks (pre-commit formats, pre-push verifies)
-./run verify     # lint, build "build/Clipboard Queue.app", test (the done-check)
-./run test       # swift test (Swift Testing; a temporary save file, pasteboard and defaults)
-./run format     # swift format in place
-./run app        # build the .app (release; pass debug for a debug build)
+./run dev        # build a debug .app and open it
+./run build      # build "build/Clipboard Queue.app" (release; pass debug for a debug build)
+./run test       # format, lint, swift test (Swift Testing; a temporary save file, pasteboard and defaults)
+./run verify     # check-only lint, build the .app, test (the done-check)
 ./run coverage   # coverage/lcov.info
 ```
 
-Done means `./run verify` passes, and a change to views, the popover, hot keys or concurrency has been checked by running the app (`open "ClipboardQueue/build/Clipboard Queue.app"`): none of those have automated tests. Agents never format code by hand: the pre-commit hook does it.
+Done means `./run verify` passes, and a change to views, the popover, hot keys or concurrency has been checked by running the app (`./run dev`): none of those have automated tests. Agents never format code by hand: the pre-commit hook does it.
 
 ## Conventions
 

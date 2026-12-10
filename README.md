@@ -5,7 +5,7 @@ clipboard one item at a time. Paste the current item anywhere, press `⌃⌥→`
 and the next item is on the clipboard — so you can walk a list into a form,
 a chat, or a document without switching back and forth to copy each line.
 
-![The Clipboard Queue main window: a three-item list with item 3 on the clipboard, Next item / Back / Skip / Reset controls, and the queue progress bar](docs/images/main-window.webp)
+![The Clipboard Queue main window: the eight-command Git demo list with item 1, git init demo && cd demo, on the clipboard, Next item / Back / Skip / Reset controls, and the queue progress bar](docs/images/main-window.webp)
 
 - **Explicit advance.** You move the queue with `⌃⌥→` / `⌃⌥←`, the menu-bar
   popover, or the main window. The app never watches for pastes and needs no
@@ -67,20 +67,12 @@ Requires macOS 14+ and the Xcode Command Line Tools (`xcode-select --install`);
 Xcode itself is not needed.
 
 ```bash
-cd ClipboardQueue
-```
-
-```bash
-./build.sh
-```
-
-```bash
-open "build/Clipboard Queue.app"
+./run dev
 ```
 
 The app lives in the menu bar (`▤ 1/8`); `⌃⌥C` opens the main window. On
 launch it puts the current item on your clipboard, replacing what you had
-copied. A first launch creates a `Sample quotes` list; lists are saved to
+copied. A first launch creates a `Git demo` list; lists are saved to
 `~/.clipboardqueue/lists.json`.
 
 Run `./run setup` once per clone to enable the git hooks, and `./run verify`
@@ -90,11 +82,31 @@ no CI, to save GitHub Actions minutes on macOS runners: the `pre-push` hook
 runs `./run verify` before every push, and the `pre-commit` hook formats the
 staged Swift files.
 
+## Start over
+
+The starter list is created only when no lists file exists, so an existing
+install keeps its own lists. To see the starter list again, quit the app and
+move your lists aside:
+
+```bash
+osascript -e 'quit app "Clipboard Queue"'; mv ~/.clipboardqueue/lists.json ~/.clipboardqueue/lists.json.bak
+```
+
+Then relaunch with `./run dev`. To get your lists back, quit again and restore
+the file:
+
+```bash
+osascript -e 'quit app "Clipboard Queue"'; mv ~/.clipboardqueue/lists.json.bak ~/.clipboardqueue/lists.json
+```
+
+Quit first both times: the app saves on every change and would write over the
+file.
+
 ## Repository layout
 
 | Path | What it is |
 |---|---|
-| [`ClipboardQueue/`](ClipboardQueue/) | The app: SwiftPM package, sources, tests, `build.sh`. Its [README](ClipboardQueue/README.md) has the full feature list, shortcuts and deliberate deviations from the design. |
+| [`ClipboardQueue/`](ClipboardQueue/) | The app: SwiftPM package, sources, tests, and `build.sh`, which `./run build` calls. Its [README](ClipboardQueue/README.md) has the full feature list, shortcuts and deliberate deviations from the design. |
 | [`openspec/`](openspec/) | [OpenSpec](https://github.com/Fission-AI/OpenSpec) specs for app behaviour, archived changes, and project conventions (`config.yaml`). |
 | [`clipboard-queue-app/`](clipboard-queue-app/) | The Claude Design handoff bundle the UI was built from — the visual source of truth. |
 | [`docs/`](docs/) | Notes and README images, e.g. [why devcontainers can't build this app](docs/development-environments.md). |

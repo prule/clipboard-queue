@@ -5,18 +5,20 @@ Native SwiftUI implementation of the `clipboard-queue-app` Claude Design handoff
 
 ## Build & run
 
+From the repo root:
+
 ```bash
-./build.sh            # release; use ./build.sh debug for a debug build
-open "build/Clipboard Queue.app"
+./run dev             # debug build, then open the app
+./run build           # release build of build/Clipboard Queue.app
 ```
 
-No Xcode required — the script builds with SwiftPM and assembles the `.app`
+No Xcode required — `./run build` calls `build.sh`, which builds with SwiftPM and assembles the `.app`
 bundle around the executable, then ad-hoc signs it.
 
 ## Tests
 
 ```bash
-swift test
+./run test            # from the repo root: format, lint, then swift test
 ```
 
 Swift Testing, run by SwiftPM (the Command Line Tools are enough). The tests
@@ -69,9 +71,9 @@ swaps the popover body for a list picker.
   button: while parked they resume on the current item instead of skipping
   it (`hotkey-resumes-current`). `Skip` and the popover `→` always move on.
 - Lists persist to `~/.clipboardqueue/lists.json`. A first launch seeds one
-  list, `Sample quotes` (8 items, cursor at 01). An existing save file is never
-  overwritten or migrated — to get fresh starter content, quit, delete
-  `lists.json`, and relaunch.
+  list, `Git demo` (8 commands, cursor at 01). An existing save file is never
+  overwritten or migrated — to get fresh starter content, see
+  "Start over" in the root README.
   Builds before the move stored lists at
   `~/Library/Application Support/ClipboardQueue/lists.json` and nothing reads
   that path any more. The schema is unchanged, so carrying old lists forward is
@@ -100,8 +102,8 @@ swaps the popover body for a list picker.
   names, emails, a phone number, an address, signup codes — plus a list of
   payment card numbers. None of it is real, but all of it reads as real, and
   this app pastes the current item straight into whatever window you are in.
-  A first launch now seeds one list of short quotations instead
-  (`openspec/changes/.../replace-seed-data-with-quotes`). Layout is untouched;
+  A first launch now seeds one short Git demo list instead
+  (`openspec/changes/.../seed-git-demo`). Layout is untouched;
   the sidebar simply has one row to draw.
 - **Inconsolata** is used when installed, otherwise SF Mono (`Theme.mono`). The
   design loads it from Google Fonts; the app ships no font file.

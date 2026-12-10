@@ -15,7 +15,7 @@ context: |
 
   Tech stack (beyond technologies/macos-native.md):
     - SwiftUI + AppKit in Swift 6 language mode, macOS 14+ deployment target.
-      The package is `ClipboardQueue/Package.swift`; `./run app` (wrapping
+      The package is `ClipboardQueue/Package.swift`; `./run build` (wrapping
       `ClipboardQueue/build.sh`) assembles and ad-hoc signs
       `build/Clipboard Queue.app`. `./run verify` is the done-check and the
       pre-push hook. (Restated because it is easily got wrong: never propose
@@ -44,7 +44,7 @@ context: |
   visuals, cite the design or state plainly that it departs from it. Known,
   deliberate departures: UI copy that promised paste interception was
   re-worded (`queue-status-display`), and the mock's realistic-looking seed
-  data was replaced with one list of quotations (`starter-content`).
+  data was replaced with one Git demo list (`starter-content`).
 
   Conventions:
     - All colours and fonts go through `Theme`. No literal hex or bare

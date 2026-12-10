@@ -45,21 +45,22 @@ enum Accent: String, Codable, CaseIterable, Identifiable {
 // MARK: - Seed content
 
 enum Seed {
-    /// Quotation text only, no attributions: the app pushes whatever the cursor
+    /// A short Git demo, one command per item. The app pushes whatever the cursor
     /// is on straight to the system clipboard, so nothing seeded may resemble a
-    /// personal name, address, account identifier or card number.
-    static let quotes = [
-        "Well begun is half done.",
-        "The obstacle is the way.",
-        "Fall seven times, stand up eight.",
-        "Simplicity is the ultimate sophistication.",
-        "What we do now echoes in eternity.",
-        "The best time to plant a tree was twenty years ago.",
-        "Begin where you are, with what you have.",
-        "Small steps, taken daily, compound.",
+    /// personal name, address, account identifier or card number; items carry
+    /// no newline, so a pasted command waits for Return.
+    static let gitDemo = [
+        "git init demo && cd demo",
+        "echo \"# Demo\" > README.md",
+        "git add README.md",
+        "git commit -m \"First commit\"",
+        "git switch -c feature/greeting",
+        "echo \"Hello\" >> README.md",
+        "git commit -am \"Add greeting\"",
+        "git log --oneline --graph --all",
     ]
 
     static func lists() -> [ClipList] {
-        [ClipList(name: "Sample quotes", items: quotes.map { QueueItem(text: $0) })]
+        [ClipList(name: "Git demo", items: gitDemo.map { QueueItem(text: $0) })]
     }
 }
