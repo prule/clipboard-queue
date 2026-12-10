@@ -72,8 +72,8 @@ swaps the popover body for a list picker.
   it (`hotkey-resumes-current`). `Skip` and the popover `→` always move on.
 - Lists persist to `~/.clipboardqueue/lists.json`. A first launch seeds one
   list, `Git demo` (8 commands, cursor at 01). An existing save file is never
-  overwritten or migrated — to get fresh starter content, quit, delete
-  `lists.json`, and relaunch.
+  overwritten or migrated — to get fresh starter content, see
+  "Start over" in the root README.
   Builds before the move stored lists at
   `~/Library/Application Support/ClipboardQueue/lists.json` and nothing reads
   that path any more. The schema is unchanged, so carrying old lists forward is
