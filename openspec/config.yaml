@@ -15,7 +15,7 @@ context: |
 
   Tech stack (beyond technologies/macos-native.md):
     - SwiftUI + AppKit in Swift 6 language mode, macOS 14+ deployment target.
-      The package is `ClipboardQueue/Package.swift`; `./run app` (wrapping
+      The package is `ClipboardQueue/Package.swift`; `./run build` (wrapping
       `ClipboardQueue/build.sh`) assembles and ad-hoc signs
       `build/Clipboard Queue.app`. `./run verify` is the done-check and the
       pre-push hook. (Restated because it is easily got wrong: never propose

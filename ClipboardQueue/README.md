@@ -5,18 +5,20 @@ Native SwiftUI implementation of the `clipboard-queue-app` Claude Design handoff
 
 ## Build & run
 
+From the repo root:
+
 ```bash
-./build.sh            # release; use ./build.sh debug for a debug build
-open "build/Clipboard Queue.app"
+./run dev             # debug build, then open the app
+./run build           # release build of build/Clipboard Queue.app
 ```
 
-No Xcode required — the script builds with SwiftPM and assembles the `.app`
+No Xcode required — `./run build` calls `build.sh`, which builds with SwiftPM and assembles the `.app`
 bundle around the executable, then ad-hoc signs it.
 
 ## Tests
 
 ```bash
-swift test
+./run test            # from the repo root: format, lint, then swift test
 ```
 
 Swift Testing, run by SwiftPM (the Command Line Tools are enough). The tests

@@ -67,15 +67,7 @@ Requires macOS 14+ and the Xcode Command Line Tools (`xcode-select --install`);
 Xcode itself is not needed.
 
 ```bash
-cd ClipboardQueue
-```
-
-```bash
-./build.sh
-```
-
-```bash
-open "build/Clipboard Queue.app"
+./run dev
 ```
 
 The app lives in the menu bar (`▤ 1/8`); `⌃⌥C` opens the main window. On
@@ -94,7 +86,7 @@ staged Swift files.
 
 | Path | What it is |
 |---|---|
-| [`ClipboardQueue/`](ClipboardQueue/) | The app: SwiftPM package, sources, tests, `build.sh`. Its [README](ClipboardQueue/README.md) has the full feature list, shortcuts and deliberate deviations from the design. |
+| [`ClipboardQueue/`](ClipboardQueue/) | The app: SwiftPM package, sources, tests, and `build.sh`, which `./run build` calls. Its [README](ClipboardQueue/README.md) has the full feature list, shortcuts and deliberate deviations from the design. |
 | [`openspec/`](openspec/) | [OpenSpec](https://github.com/Fission-AI/OpenSpec) specs for app behaviour, archived changes, and project conventions (`config.yaml`). |
 | [`clipboard-queue-app/`](clipboard-queue-app/) | The Claude Design handoff bundle the UI was built from — the visual source of truth. |
 | [`docs/`](docs/) | Notes and README images, e.g. [why devcontainers can't build this app](docs/development-environments.md). |
