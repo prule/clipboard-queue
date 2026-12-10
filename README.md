@@ -82,6 +82,26 @@ no CI, to save GitHub Actions minutes on macOS runners: the `pre-push` hook
 runs `./run verify` before every push, and the `pre-commit` hook formats the
 staged Swift files.
 
+## Start over
+
+The starter list is created only when no lists file exists, so an existing
+install keeps its own lists. To see the starter list again, quit the app and
+move your lists aside:
+
+```bash
+osascript -e 'quit app "Clipboard Queue"'; mv ~/.clipboardqueue/lists.json ~/.clipboardqueue/lists.json.bak
+```
+
+Then relaunch with `./run dev`. To get your lists back, quit again and restore
+the file:
+
+```bash
+osascript -e 'quit app "Clipboard Queue"'; mv ~/.clipboardqueue/lists.json.bak ~/.clipboardqueue/lists.json
+```
+
+Quit first both times: the app saves on every change and would write over the
+file.
+
 ## Repository layout
 
 | Path | What it is |
