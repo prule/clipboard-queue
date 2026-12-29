@@ -76,11 +76,13 @@ copied. A first launch creates a `Git demo` list; lists are saved to
 `~/.clipboardqueue/lists.json`.
 
 Run `./run setup` once per clone to enable the git hooks, and `./run verify`
-to lint, build the app and run the tests. The tests use a temporary save file
-and a private pasteboard, so they don't touch your lists or clipboard. There's
-no CI, to save GitHub Actions minutes on macOS runners: the `pre-push` hook
-runs `./run verify` before every push, and the `pre-commit` hook formats the
-staged Swift files.
+to lint, build the app and run the tests with the coverage gate. The checks
+also need [uv](https://docs.astral.sh/uv/) and [pnpm](https://pnpm.io/). The
+tests use a temporary save file and a private pasteboard, so they don't touch
+your lists or clipboard. The `pre-commit` hook formats the staged Swift files.
+The `pre-push` hook runs `./run verify`, and so does CI on each pull request.
+
+`./run install-macos` pulls, builds and installs the app into `~/Applications`.
 
 ## Start over
 
@@ -110,9 +112,9 @@ file.
 | [`openspec/`](openspec/) | [OpenSpec](https://github.com/Fission-AI/OpenSpec) specs for app behaviour, archived changes, and project conventions (`config.yaml`). |
 | [`clipboard-queue-app/`](clipboard-queue-app/) | The Claude Design handoff bundle the UI was built from — the visual source of truth. |
 | [`docs/`](docs/) | Notes and README images, e.g. [why devcontainers can't build this app](docs/development-environments.md). |
-| [`.githooks/`](.githooks/) | `pre-commit` formats staged Swift files; `pre-push` runs `./run verify`. There is no CI. |
-| [`docs/constitution/`](docs/constitution/) | The engineering constitution, vendored from [prule/principles](https://github.com/prule/principles). Don't edit it here. |
-| [`CLAUDE.md`](CLAUDE.md) | Instructions for coding agents: commands, the done-check, conventions. |
+| [`.githooks/`](.githooks/) | `pre-commit` formats staged Swift files; `pre-push` runs `./run verify`, as CI does. |
+| [`docs/rules/`](docs/rules/) | The engineering rules, vendored from [prule/engineering-rules](https://github.com/prule/engineering-rules). Don't edit them here. |
+| [`AGENTS.md`](AGENTS.md) | Instructions for coding agents: conventions, boundaries, quality gates. |
 
 ## Contributing
 

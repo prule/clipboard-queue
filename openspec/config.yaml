@@ -1,10 +1,9 @@
 schema: spec-driven
 
 context: |
-  Conventions: follow `docs/constitution/` — principles, patterns, technologies,
-  documentation, workflow. Read its five index READMEs before creating artifacts.
-  The stack is technologies/macos-native.md, as written. This block adds only
-  what is specific to this product.
+  Conventions: follow the rules in `docs/rules/rules/` that `AGENTS.md` loads.
+  The stack is swift.md there. This block adds only what is specific to this
+  product.
 
   Product: Clipboard Queue — a macOS app that holds an ordered list of text
   items and feeds them to the system clipboard one at a time. The user pastes
@@ -13,13 +12,13 @@ context: |
   for pastes. Lists can be switched, edited, jumped to by row, and grown by
   capturing external copies.
 
-  Tech stack (beyond technologies/macos-native.md):
+  Tech stack (beyond swift.md):
     - SwiftUI + AppKit in Swift 6 language mode, macOS 14+ deployment target.
       The package is `ClipboardQueue/Package.swift`; `./run build` (wrapping
       `ClipboardQueue/build.sh`) assembles and ad-hoc signs
-      `build/Clipboard Queue.app`. `./run verify` is the done-check and the
-      pre-push hook. (Restated because it is easily got wrong: never propose
-      an `.xcodeproj` or `xcodebuild`, and there is no CI.)
+      `build/Clipboard Queue.app`. `./run verify` is the done-check, run
+      by the pre-push hook and CI. (Restated because it is easily got wrong:
+      never propose an `.xcodeproj` or `xcodebuild`.)
     - Carbon `RegisterEventHotKey` for global shortcuts, chosen because it needs
       no Accessibility permission. System-wide ⌘V interception (which would
       need a `CGEventTap` and Accessibility permission) is a deliberate

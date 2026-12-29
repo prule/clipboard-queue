@@ -31,8 +31,8 @@ menu-bar popover and the global hot keys are not covered; check those by
 running the app.
 
 The `pre-push` hook (`.githooks/pre-push`) runs `./run verify` from the repo
-root, which lints, builds the app bundle and runs the tests, before every push.
-There's no CI: GitHub's macOS runners cost too many Actions minutes.
+root, which lints, builds the app bundle and runs the tests with the coverage
+gate, before every push. CI runs the same check on each pull request.
 
 ## What's implemented
 
