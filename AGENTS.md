@@ -31,6 +31,7 @@ Never commit to `main`: use a `<type>/<slug>` branch, a PR and a squash-merge. A
 ## Quality gates
 
 - Lint, build and tests need macOS, and `uv` and `pnpm` installed. The pre-push hook and CI both run `./run verify`.
+- When only Markdown or workflow files changed since `origin/main`, `./run verify` runs just the Markdown and OpenSpec checks ("Light checks" in `docs/rules/README.md`), and CI skips a Markdown-only pull request.
 - The coverage gate leaves out the SwiftUI views, `Theme.swift` and `App.swift`, so keep logic out of them. After changing them, the hot keys or concurrency, check by running the app (`./run dev`).
 
 ## Releasing

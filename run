@@ -72,9 +72,15 @@ case "$task" in
     swift test --package-path "$PACKAGE" "$@"
     ;;
   verify)
-    ./run lint
-    ./run build debug
-    ./run coverage
+    if docs/rules/scripts/light-checks.sh; then
+      echo "verify: only docs or workflows changed: light checks only"
+      markdown --check
+      pnpm dlx "@fission-ai/openspec@$OPENSPEC" validate --all --strict
+    else
+      ./run lint
+      ./run build debug
+      ./run coverage
+    fi
     ;;
   lint)
     swift format lint --strict --recursive --parallel "${SWIFT_PATHS[@]}"
