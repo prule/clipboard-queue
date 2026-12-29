@@ -4,7 +4,7 @@ A macOS menu-bar app that holds an ordered list of text items and feeds them to 
 
 ## Conventions
 
-Follow the engineering rules, loaded here from `docs/rules/`. Say so before deviating.
+Follow the engineering rules, loaded here from `docs/rules/`, and the steps in `docs/process.md` for every change. Say so before deviating.
 
 If your tool does not expand the `@` lines below, open and read each of those files before you start.
 
@@ -14,6 +14,7 @@ If your tool does not expand the `@` lines below, open and read each of those fi
 @docs/rules/rules/docs.md
 @docs/rules/rules/swift.md
 @docs/rules/rules/app.md
+@docs/process.md
 
 `docs/rules/` is vendored from github.com/prule/engineering-rules. **Never edit it here.** Change it upstream, then pull with `git subtree pull --prefix docs/rules https://github.com/prule/engineering-rules.git main --squash`.
 
