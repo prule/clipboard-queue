@@ -37,6 +37,8 @@ context: |
     MainWindowView.swift the 1000×640 main window
     MenuBarView.swift    the 330px menu-bar popover
     Sheets.swift         settings + item editor
+    Feedback.swift       one submission to the shared feedback Google Form
+    FeedbackView.swift   the Send Feedback window
     HotKeys.swift        Carbon hot-key registration
 
   Design source of truth: `clipboard-queue-app/` is a Claude Design handoff

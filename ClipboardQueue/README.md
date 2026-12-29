@@ -24,7 +24,7 @@ bundle around the executable, then ad-hoc signs it.
 Swift Testing, run by SwiftPM (the Command Line Tools are enough). The tests
 cover the models, the seed, and `AppStore`'s queue logic: advancing, end of
 list, parking on an outside copy, capture on copy, empty lists, editing and
-persistence. Each test gets its own `AppStore` with a temporary save file, a
+persistence, and sending feedback, with the network stubbed. Each test gets its own `AppStore` with a temporary save file, a
 private pasteboard and a scratch defaults suite (`Tests/.../Harness.swift`),
 so running them never touches your lists, clipboard or settings. Views, the
 menu-bar popover and the global hot keys are not covered; check those by
@@ -87,6 +87,10 @@ swaps the popover body for a list picker.
 - The design's three props are real settings (⌘, or the sidebar's Settings):
   accent (the four specified swatches), end-of-list stop/loop, row density
   comfortable/compact.
+- About shows the version and the git commit the app was built from.
+- `Send Feedback…`, under About in the app menu, posts a message and an optional
+  email to a Google Form with the app's name, version and build. It is the only
+  thing the app sends over the network, and only when you press `Send`.
 
 ## Deliberate deviations
 
@@ -124,9 +128,12 @@ Sources/ClipboardQueue/
   MainWindowView.swift design 1a
   MenuBarView.swift    design 1b
   Sheets.swift         settings + item editor
+  Feedback.swift       one feedback submission: fields, request, sending
+  FeedbackView.swift   the Send Feedback window
   HotKeys.swift        Carbon hot-key registration
 Tests/ClipboardQueueTests/
   Harness.swift        isolated AppStore: temp save file, private pasteboard, scratch defaults
   ModelsTests.swift    models and seed content
   AppStoreTests.swift  queue, parking, editing and persistence behaviour
+  FeedbackTests.swift  feedback fields and send failures, with the network stubbed
 ```

@@ -7,13 +7,13 @@
 
 ## 2. Send feedback
 
-- [ ] 2.1 Add `FeedbackTests` for the encoded fields, a blank message, an accepted send, a refused send and no connection. Verify: they fail
-- [ ] 2.2 Add `Feedback.swift`. Verify: the tests from 2.1 pass
+- [x] 2.1 Add `FeedbackTests` for the encoded fields, a blank message, an accepted send, a refused send and no connection. Verify: they fail
+- [x] 2.2 Add `Feedback.swift`. Verify: the tests from 2.1 pass
 - [ ] 2.3 Add `FeedbackView.swift`, its window and the menu item. Verify: open it, close it with a draft and reopen it
 
 ## 3. Docs
 
-- [ ] 3.1 Describe both in `ClipboardQueue/README.md`, add the new files to the source layouts, and update the gap in `AGENTS.md`. Verify: `./run lint`
+- [x] 3.1 Describe both in `ClipboardQueue/README.md`, add the new files to the source layouts, and update the gap in `AGENTS.md`. Verify: `./run lint`
 
 ## 4. Check the whole change
 

@@ -43,5 +43,5 @@ Gaps to close, not choices; do not copy them.
 
 - A hot key that can't be registered is only logged.
 - Icon-only controls have no `accessibilityLabel`, and the window buttons are drawn, not standard.
-- No "Send Feedback…" item, and About shows a fixed version.
+- The version is fixed at `1.0` in `Info.plist`: there are no releases to take it from.
 - `AppStore` and `HotKeyCenter` are singletons.

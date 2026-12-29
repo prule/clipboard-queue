@@ -20,6 +20,7 @@ struct ClipboardQueueApp: App {
 final class AppDelegate: NSObject, NSApplicationDelegate {
     private let store = AppStore.shared
     private var mainWindow: NSWindow?
+    private var feedbackWindow: NSWindow?
     private var statusItem: NSStatusItem?
     private var popover: NSPopover?
     private var cancellables = Set<AnyCancellable>()
@@ -164,9 +165,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
         let appItem = NSMenuItem()
         let appMenu = NSMenu()
-        appMenu.addItem(
-            withTitle: "About Clipboard Queue",
-            action: #selector(NSApplication.orderFrontStandardAboutPanel(_:)), keyEquivalent: "")
+        add(appMenu, "About Clipboard Queue", #selector(showAbout), "")
+        add(appMenu, "Send Feedback…", #selector(showFeedback), "")
         appMenu.addItem(.separator())
         appMenu.addItem(withTitle: "Settings…", action: #selector(openSettings), keyEquivalent: ",")
             .target = self
@@ -211,6 +211,31 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     @objc private func menuBack() { store.back() }
     @objc private func menuReset() { store.reset() }
     @objc private func menuOpenWindow() { showMainWindow() }
+
+    /// The panel reads the version and the commit from Info.plist; `build.sh` puts the commit there.
+    @objc private func showAbout() {
+        let centered = NSMutableParagraphStyle()
+        centered.alignment = .center
+        let credits = NSAttributedString(
+            string: "github.com/prule/clipboard-queue",
+            attributes: [.link: "https://github.com/prule/clipboard-queue", .paragraphStyle: centered])
+        NSApp.orderFrontStandardAboutPanel(options: [.credits: credits])
+    }
+
+    @objc private func showFeedback() {
+        if feedbackWindow == nil {
+            let view = FeedbackView(onClose: { [weak self] in self?.feedbackWindow?.close() })
+            let window = NSWindow(contentViewController: NSHostingController(rootView: view))
+            window.title = "Send Feedback"
+            window.styleMask = [.titled, .closable]
+            window.appearance = NSAppearance(named: .aqua)
+            // Kept after closing, so a draft is still there next time.
+            window.isReleasedWhenClosed = false
+            window.center()
+            feedbackWindow = window
+        }
+        feedbackWindow?.makeKeyAndOrderFront(nil)
+    }
 
     @objc private func openSettings() {
         if #available(macOS 14, *) {
