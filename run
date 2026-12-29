@@ -30,9 +30,9 @@ OPENSPEC=2.4.2
 # renovate: datasource=pypi depName=diff_cover
 DIFF_COVER=12.1.0
 
-# Skips what other tools own: the vendored rules, OpenSpec's files and archive, and the design hand-off.
+# Skips what other tools own: the vendored rules, release-please's changelog, OpenSpec's files and archive, and the design hand-off.
 markdown() {
-  git ls-files -z '*.md' ':!docs/rules' ':!.agents' ':!.claude' ':!openspec/changes/archive' ':!clipboard-queue-app' |
+  git ls-files -z '*.md' ':!docs/rules' ':!CHANGELOG.md' ':!.agents' ':!.claude' ':!openspec/changes/archive' ':!clipboard-queue-app' |
     xargs -0 uvx --with "mdformat-gfm==$MDFORMAT_GFM" "mdformat@$MDFORMAT" "$@"
 }
 

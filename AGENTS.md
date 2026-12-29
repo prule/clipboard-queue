@@ -35,6 +35,8 @@ Never commit to `main`: use a `<type>/<slug>` branch, a PR and a squash-merge. A
 
 ## Releasing
 
+release-please sets the version (`core.md`): each push to `main` opens or updates a release PR, and merging that PR bumps `Info.plist`, writes `CHANGELOG.md` and tags the release. Never bump the version by hand.
+
 The bundle is ad-hoc signed, which is enough on the developer's own Mac. Before anyone else runs it, it needs a Developer ID signature and notarisation.
 
 ## Not yet aligned with the rules
@@ -43,5 +45,4 @@ Gaps to close, not choices; do not copy them.
 
 - A hot key that can't be registered is only logged.
 - Icon-only controls have no `accessibilityLabel`, and the window buttons are drawn, not standard.
-- The version is fixed at `1.0` in `Info.plist`: there are no releases to take it from.
 - `AppStore` and `HotKeyCenter` are singletons.
