@@ -38,6 +38,15 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
         refreshStatusItem()
         NSApp.activate(ignoringOtherApps: true)
+        if let failure = store.loadFailure { showLoadFailure(failure) }
+    }
+
+    private func showLoadFailure(_ failure: LoadFailure) {
+        let alert = NSAlert()
+        alert.alertStyle = .warning
+        alert.messageText = "Your lists could not be read"
+        alert.informativeText = failure.explanation
+        alert.runModal()
     }
 
     func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool { false }

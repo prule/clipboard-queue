@@ -23,7 +23,7 @@ struct MenuBarView: View {
             ProgressBar(value: store.progress, color: store.accentColor, height: 4)
 
             VStack(alignment: .leading, spacing: 6) {
-                Text("Clipboard")
+                Text(store.clipboardCaption)
                     .font(Theme.ui(9, .semibold))
                     .tracking(em: 0.1, size: 9)
                     .textCase(.uppercase)

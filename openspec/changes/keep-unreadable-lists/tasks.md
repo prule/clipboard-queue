@@ -2,13 +2,13 @@
 
 ## 1. Keep an unreadable file
 
-- [ ] 1.1 Add tests to `AppStoreTests` for a damaged file, an earlier kept file, a file that can't be renamed, a restored file, and a valid file with no lists. Verify: the first three fail and the last two pass
-- [ ] 1.2 Make `loadLists()` return `nil` only when there is no file and throw otherwise; in `AppStore.init`, rename the unreadable file before seeding, and stop saving if that fails. Verify: the tests from 1.1 pass
+- [x] 1.1 Add tests to `AppStoreTests` for a damaged file, an earlier kept file, a file that can't be renamed, a restored file, and a valid file with no lists. Verify: the first three fail and the last two pass
+- [x] 1.2 Make `loadLists()` return `nil` only when there is no file and throw otherwise; in `AppStore.init`, rename the unreadable file before seeding, and stop saving if that fails. Verify: the tests from 1.1 pass
 
 ## 2. Report failed saves
 
-- [ ] 2.1 Add tests for a save that fails, one that then works, and `statusNote` while running, parked, at the end of a list and on an empty list. Verify: they fail
-- [ ] 2.2 Make `saveLists` throw, record the outcome in `AppStore`, and use it in `statusNote`. Verify: the tests from 2.1 pass
+- [x] 2.1 Add tests for a save that fails, one that then works, and `statusNote` while running, parked, at the end of a list and on an empty list. Verify: they fail
+- [x] 2.2 Make `saveLists` throw, record the outcome in `AppStore`, and use it in `statusNote`. Verify: the tests from 2.1 pass
 
 ## 3. Show it
 

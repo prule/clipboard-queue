@@ -104,6 +104,15 @@ osascript -e 'quit app "Clipboard Queue"'; mv ~/.clipboardqueue/lists.json.bak ~
 Quit first both times: the app saves on every change and would write over the
 file.
 
+If `lists.json` can't be read, for example after a typo in a hand edit, the app
+renames it to `lists.unreadable.json`, starts with the starter list and tells
+you where the file is. Repair that file, then quit the app and put it back. This
+replaces the lists the app has now, so copy out anything you added since:
+
+```bash
+osascript -e 'quit app "Clipboard Queue"'; mv ~/.clipboardqueue/lists.unreadable.json ~/.clipboardqueue/lists.json
+```
+
 ## Repository layout
 
 | Path                                           | What it is                                                                                                                                                                                                  |

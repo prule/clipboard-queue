@@ -50,7 +50,7 @@ gate, before every push. CI runs the same check on each pull request.
 - Item list: zero-padded numbers, per-state colours, accent-tinted current row
   with a 3px inset accent bar, `ON CLIPBOARD` / `DONE` tags. Clicking a row
   jumps the queue to it. Auto-scrolls to keep the current item visible.
-- Status bar: live queue state (`Queue holds the clipboard`, `Parked — you copied something else`, `Finished — end of list`) · `⌃⌥→ skip · ⌃⌥← back`.
+- Status bar: live queue state (`Queue holds the clipboard`, `Parked — you copied something else`, `Finished — end of list`, or `Not saved — changes will be lost when you quit` after a failed save) · `⌃⌥→ skip · ⌃⌥← back`.
 
 **Menu-bar popover (design 1b)** — 330px, opened from a status item that shows
 `▤ 4/20` in the accent colour (grey when parked). List name, counter, progress,
@@ -73,7 +73,8 @@ swaps the popover body for a list picker.
   it (`hotkey-resumes-current`). `Skip` and the popover `→` always move on.
 - Lists persist to `~/.clipboardqueue/lists.json`. A first launch seeds one
   list, `Git demo` (8 commands, cursor at 01). An existing save file is never
-  overwritten or migrated — to get fresh starter content, see
+  overwritten or migrated: one that can't be read is renamed to
+  `lists.unreadable.json` (then `-2`, `-3`…) and an alert says so. To get fresh starter content, see
   "Start over" in the root README.
   Builds before the move stored lists at
   `~/Library/Application Support/ClipboardQueue/lists.json` and nothing reads
