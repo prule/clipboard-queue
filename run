@@ -32,7 +32,7 @@ DIFF_COVER=12.1.0
 
 # Skips what other tools own: the vendored rules, OpenSpec's files and archive, and the design hand-off.
 markdown() {
-  git ls-files -z '*.md' ':!docs/rules' ':!.claude' ':!openspec/changes/archive' ':!clipboard-queue-app' |
+  git ls-files -z '*.md' ':!docs/rules' ':!.agents' ':!.claude' ':!openspec/changes/archive' ':!clipboard-queue-app' |
     xargs -0 uvx --with "mdformat-gfm==$MDFORMAT_GFM" "mdformat@$MDFORMAT" "$@"
 }
 

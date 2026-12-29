@@ -118,7 +118,7 @@ file.
 
 ## Contributing
 
-Behaviour changes go through OpenSpec: propose a change, update the specs,
-then implement. Logic changes in `AppStore` or the models need tests; views,
+Behaviour changes go through OpenSpec, in the steps in
+[`docs/process.md`](docs/process.md). Logic changes in `AppStore` or the models need tests; views,
 the popover and hot keys are checked by running the app. Conventions are in
 [`openspec/config.yaml`](openspec/config.yaml).
