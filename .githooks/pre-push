@@ -1,6 +1,5 @@
 #!/usr/bin/env bash
-# There is no CI: every check needs macOS, and GitHub's macOS runners cost too many Actions
-# minutes. So this is the enforcement point: nothing reaches the remote without passing
-# ./run verify (lint, the app bundle build, the tests). Enable with: ./run setup
+# Nothing reaches the remote without passing ./run verify. CI runs the same check on
+# pull requests. Enable with: ./run setup
 set -euo pipefail
 exec "$(git rev-parse --show-toplevel)/run" verify

@@ -20,7 +20,10 @@ struct Harness {
             .appendingPathComponent("ClipboardQueueTests-\(UUID().uuidString)", isDirectory: true)
         pasteboard = NSPasteboard.withUniqueName()
         suiteName = "ClipboardQueueTests-\(UUID().uuidString)"
-        defaults = UserDefaults(suiteName: suiteName)!
+        guard let defaults = UserDefaults(suiteName: suiteName) else {
+            preconditionFailure("UserDefaults rejected the suite name \(suiteName)")
+        }
+        self.defaults = defaults
     }
 
     /// Writes `lists` as the save file, as if a previous launch had saved them.

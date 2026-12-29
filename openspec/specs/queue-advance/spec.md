@@ -1,6 +1,7 @@
 # queue-advance Specification
 
 ## Purpose
+
 How the queue moves through the active list and when it writes to the system
 clipboard: the user advances it explicitly, an outside copy parks it, and the
 end-of-list setting decides what happens after the last item. The app never

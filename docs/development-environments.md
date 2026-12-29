@@ -13,12 +13,12 @@ but the Apple UI frameworks are closed-source and macOS-only.
 
 The app is bound to them almost everywhere:
 
-| Framework | Files importing it | Available on Linux |
-|---|---|---|
-| SwiftUI | 7 | No |
-| AppKit | 4 | No |
-| `Carbon.HIToolbox` | 2 (`App.swift`, `HotKeys.swift`) | No |
-| Foundation only | 1 (`Models.swift`) | Yes, via swift-corelibs-foundation |
+| Framework          | Files importing it               | Available on Linux                 |
+| ------------------ | -------------------------------- | ---------------------------------- |
+| SwiftUI            | 7                                | No                                 |
+| AppKit             | 4                                | No                                 |
+| `Carbon.HIToolbox` | 2 (`App.swift`, `HotKeys.swift`) | No                                 |
+| Foundation only    | 1 (`Models.swift`)               | Yes, via swift-corelibs-foundation |
 
 `Package.swift` also declares `platforms: [.macOS(.v14)]`, so `swift build`
 fails before it reaches the first `import SwiftUI`. Only `Models.swift`
@@ -119,13 +119,13 @@ base image.
 
 Taken 2026-08-06 on the development machine; re-check before acting on them.
 
-| | |
-|---|---|
-| Architecture | arm64 (Apple silicon) |
-| macOS | 26.5.2 (build 25F84) |
-| CPU / RAM | 8 cores / 24 GB |
-| Free disk | **13 GB of 460 GB (97% full)** |
-| UTM | 4.7.5 |
+|              |                                |
+| ------------ | ------------------------------ |
+| Architecture | arm64 (Apple silicon)          |
+| macOS        | 26.5.2 (build 25F84)           |
+| CPU / RAM    | 8 cores / 24 GB                |
+| Free disk    | **13 GB of 460 GB (97% full)** |
+| UTM          | 4.7.5                          |
 
 The free-disk figure is the blocker: roughly **70 GB would need to be freed**
 before a macOS guest could be installed at all.

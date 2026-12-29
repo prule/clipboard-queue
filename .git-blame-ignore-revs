@@ -1,3 +1,5 @@
 # Formatting-only commits. Use: git config blame.ignoreRevsFile .git-blame-ignore-revs
 # build: add ./run, swift-format and a pre-commit hook (#17), which applied swift-format across the package (layout only)
 3f5a3cbe0f1d943cf8b87c056543865f45f6565e
+# style: format Markdown with mdformat, layout only
+bc35ccd2a02579eaf32b3b88bef2862bfa4fb47a

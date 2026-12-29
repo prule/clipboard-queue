@@ -1,6 +1,7 @@
 # queue-status-display Specification
 
 ## Purpose
+
 How the main window and the menu-bar popover describe the queue: the primary
 control's label, the status bar, the position counter and the Settings
 explainer. Every surface describes the put-on-clipboard / paste / advance loop

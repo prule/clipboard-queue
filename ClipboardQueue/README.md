@@ -31,12 +31,13 @@ menu-bar popover and the global hot keys are not covered; check those by
 running the app.
 
 The `pre-push` hook (`.githooks/pre-push`) runs `./run verify` from the repo
-root, which lints, builds the app bundle and runs the tests, before every push.
-There's no CI: GitHub's macOS runners cost too many Actions minutes.
+root, which lints, builds the app bundle and runs the tests with the coverage
+gate, before every push. CI runs the same check on each pull request.
 
 ## What's implemented
 
 **Main window (design 1a)** — fixed 1000×640, light appearance.
+
 - 236px sidebar: `LISTS` header, list rows (accent-filled when live, white dot,
   name + meta), `+ New list` and `⌥ Settings` footer actions. The design draws
   its own traffic lights in the 52px header, so the native window buttons are
@@ -49,8 +50,7 @@ There's no CI: GitHub's macOS runners cost too many Actions minutes.
 - Item list: zero-padded numbers, per-state colours, accent-tinted current row
   with a 3px inset accent bar, `ON CLIPBOARD` / `DONE` tags. Clicking a row
   jumps the queue to it. Auto-scrolls to keep the current item visible.
-- Status bar: live queue state (`Queue holds the clipboard`, `Parked — you
-  copied something else`, `Finished — end of list`) · `⌃⌥→ skip · ⌃⌥← back`.
+- Status bar: live queue state (`Queue holds the clipboard`, `Parked — you copied something else`, `Finished — end of list`) · `⌃⌥→ skip · ⌃⌥← back`.
 
 **Menu-bar popover (design 1b)** — 330px, opened from a status item that shows
 `▤ 4/20` in the accent colour (grey when parked). List name, counter, progress,
@@ -59,6 +59,7 @@ clipboard card with current + next, primary/←/→ controls, and the
 swaps the popover body for a list picker.
 
 **Real behaviour**
+
 - Every cursor move writes the current item to `NSPasteboard.general`.
 - A pasteboard change the app didn't make = the user copied something of their
   own, so the queue **parks** (keeps its place, primary button becomes
