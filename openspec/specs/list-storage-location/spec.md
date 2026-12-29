@@ -1,11 +1,14 @@
 # list-storage-location Specification
 
 ## Purpose
+
 Where the app keeps its persisted lists file, and how it behaves when that file
 or its directory is missing or unwritable. Covers the location only — what goes
 in the file on a first launch is `starter-content`, and how the queue walks the
 loaded list is `queue-advance`.
+
 ## Requirements
+
 ### Requirement: Lists persist under the home directory
 
 The app SHALL read and write its persisted lists file at `~/.clipboardqueue/lists.json`. The app SHALL create the `~/.clipboardqueue` directory if it does not exist. The app SHALL NOT read from or write to `~/Library/Application Support/ClipboardQueue/`.

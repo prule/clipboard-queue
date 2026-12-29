@@ -106,15 +106,15 @@ file.
 
 ## Repository layout
 
-| Path | What it is |
-|---|---|
-| [`ClipboardQueue/`](ClipboardQueue/) | The app: SwiftPM package, sources, tests, and `build.sh`, which `./run build` calls. Its [README](ClipboardQueue/README.md) has the full feature list, shortcuts and deliberate deviations from the design. |
-| [`openspec/`](openspec/) | [OpenSpec](https://github.com/Fission-AI/OpenSpec) specs for app behaviour, archived changes, and project conventions (`config.yaml`). |
-| [`clipboard-queue-app/`](clipboard-queue-app/) | The Claude Design handoff bundle the UI was built from — the visual source of truth. |
-| [`docs/`](docs/) | Notes and README images, e.g. [why devcontainers can't build this app](docs/development-environments.md). |
-| [`.githooks/`](.githooks/) | `pre-commit` formats staged Swift files; `pre-push` runs `./run verify`, as CI does. |
-| [`docs/rules/`](docs/rules/) | The engineering rules, vendored from [prule/engineering-rules](https://github.com/prule/engineering-rules). Don't edit them here. |
-| [`AGENTS.md`](AGENTS.md) | Instructions for coding agents: conventions, boundaries, quality gates. |
+| Path                                           | What it is                                                                                                                                                                                                  |
+| ---------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [`ClipboardQueue/`](ClipboardQueue/)           | The app: SwiftPM package, sources, tests, and `build.sh`, which `./run build` calls. Its [README](ClipboardQueue/README.md) has the full feature list, shortcuts and deliberate deviations from the design. |
+| [`openspec/`](openspec/)                       | [OpenSpec](https://github.com/Fission-AI/OpenSpec) specs for app behaviour, archived changes, and project conventions (`config.yaml`).                                                                      |
+| [`clipboard-queue-app/`](clipboard-queue-app/) | The Claude Design handoff bundle the UI was built from — the visual source of truth.                                                                                                                        |
+| [`docs/`](docs/)                               | Notes and README images, e.g. [why devcontainers can't build this app](docs/development-environments.md).                                                                                                   |
+| [`.githooks/`](.githooks/)                     | `pre-commit` formats staged Swift files; `pre-push` runs `./run verify`, as CI does.                                                                                                                        |
+| [`docs/rules/`](docs/rules/)                   | The engineering rules, vendored from [prule/engineering-rules](https://github.com/prule/engineering-rules). Don't edit them here.                                                                           |
+| [`AGENTS.md`](AGENTS.md)                       | Instructions for coding agents: conventions, boundaries, quality gates.                                                                                                                                     |
 
 ## Contributing
 
