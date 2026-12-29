@@ -29,6 +29,12 @@ final class AppStore: ObservableObject {
     @Published var endBehaviour: EndBehaviour = .stop { didSet { persistSettings() } }
     @Published var density: Density = .comfortable { didSet { persistSettings() } }
 
+    /// Set when the lists file could not be read at launch.
+    private(set) var loadFailure: LoadFailure?
+
+    /// Whether what's on disk is older than `lists`, because it can't be written.
+    @Published private(set) var listsUnsaved = false
+
     private let persistence: Persistence
     private let pasteboard: NSPasteboard
     private let defaults: UserDefaults
@@ -57,11 +63,17 @@ final class AppStore: ObservableObject {
         self.defaults = defaults
         self.lastChangeCount = pasteboard.changeCount
         loadSettings()
-        if let saved = persistence.loadLists() {
-            lists = saved
-        } else {
+        do {
+            if let saved = try persistence.loadLists() {
+                lists = saved
+            } else {
+                lists = Seed.lists()
+                persistLists()
+            }
+        } catch {
+            loadFailure = persistence.setAsideLists(after: error)
             lists = Seed.lists()
-            persistence.saveLists(lists)
+            persistLists()
         }
         selectedListID = lists.first?.id
         if watchPasteboard { startWatchingPasteboard() }
@@ -110,11 +122,15 @@ final class AppStore: ObservableObject {
     }
 
     /// Left of the status bar: the app never watches for ⌘V, so this reports
-    /// whether the queue currently owns the clipboard and, if not, why.
+    /// whether the queue currently owns the clipboard and, if not, why. Lists
+    /// that aren't being saved matter more than either.
     var statusNote: String {
+        guard !listsUnsaved else { return "Not saved — changes will be lost when you quit" }
         guard !running else { return "Queue holds the clipboard" }
         return parkReason == .endOfList ? "Finished — end of list" : "Parked — you copied something else"
     }
+
+    var clipboardCaption: String { listsUnsaved ? "Clipboard · not saved" : "Clipboard" }
 
     var isLive: Bool { running }
 
@@ -265,7 +281,20 @@ final class AppStore: ObservableObject {
 
     // MARK: - Persistence
 
-    private func persistLists() { persistence.saveLists(lists) }
+    private func persistLists() {
+        // The unreadable file is still in place: saving would overwrite it.
+        if let loadFailure, !loadFailure.renamed {
+            listsUnsaved = true
+            return
+        }
+        do {
+            try persistence.saveLists(lists)
+            listsUnsaved = false
+        } catch {
+            NSLog("%@", "ClipboardQueue: failed to save \(persistence.url.path): \(error)")
+            listsUnsaved = true
+        }
+    }
 
     private func persistSettings() {
         let d = defaults
@@ -288,8 +317,23 @@ final class AppStore: ObservableObject {
     }
 }
 
+/// A lists file that could not be read at launch, and what became of it.
+struct LoadFailure {
+    let reason: String
+    /// Where the file is now.
+    let file: URL
+    /// False when it could not be renamed, so it is still at its own path.
+    let renamed: Bool
+
+    var explanation: String {
+        renamed
+            ? "\(reason)\n\nYour file was kept as \(file.path). Clipboard Queue has started with the starter list."
+            : "\(reason)\n\nYour file was left in place at \(file.path). Changes won't be saved until you repair or move it and reopen Clipboard Queue."
+    }
+}
+
 struct Persistence {
-    /// Directory holding `lists.json`; created on first access.
+    /// Directory holding `lists.json`; created on the first save.
     let directory: URL
 
     /// `~/.clipboardqueue/lists.json`, the only location the app itself uses.
@@ -297,18 +341,41 @@ struct Persistence {
         directory: FileManager.default.homeDirectoryForCurrentUser
             .appendingPathComponent(".clipboardqueue", isDirectory: true))
 
-    var url: URL {
-        try? FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
-        return directory.appendingPathComponent("lists.json")
+    var url: URL { directory.appendingPathComponent("lists.json") }
+
+    /// Returns `nil` only when there is no file; throws when there is one that can't be read.
+    func loadLists() throws -> [ClipList]? {
+        let data: Data
+        do {
+            data = try Data(contentsOf: url)
+        } catch CocoaError.fileReadNoSuchFile {
+            return nil
+        }
+        return try JSONDecoder().decode([ClipList].self, from: data)
     }
 
-    func loadLists() -> [ClipList]? {
-        guard let data = try? Data(contentsOf: url) else { return nil }
-        return try? JSONDecoder().decode([ClipList].self, from: data)
+    func saveLists(_ lists: [ClipList]) throws {
+        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+        try JSONEncoder().encode(lists).write(to: url, options: .atomic)
     }
 
-    func saveLists(_ lists: [ClipList]) {
-        guard let data = try? JSONEncoder().encode(lists) else { return }
-        try? data.write(to: url, options: .atomic)
+    /// Renames an unreadable `lists.json` to the first free `lists.unreadable` name,
+    /// so that saving can't overwrite it.
+    func setAsideLists(after error: any Error) -> LoadFailure {
+        let reason = error.localizedDescription
+        var number = 1
+        while true {
+            let suffix = number == 1 ? "" : "-\(number)"
+            let target = directory.appendingPathComponent("lists.unreadable\(suffix).json")
+            do {
+                try FileManager.default.moveItem(at: url, to: target)
+                return LoadFailure(reason: reason, file: target, renamed: true)
+            } catch CocoaError.fileWriteFileExists {
+                number += 1
+            } catch {
+                NSLog("%@", "ClipboardQueue: failed to rename \(url.path): \(error)")
+                return LoadFailure(reason: reason, file: url, renamed: false)
+            }
+        }
     }
 }

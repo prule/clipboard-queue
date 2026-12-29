@@ -21,7 +21,7 @@ struct AppStoreTests {
         #expect(store.lists.map(\.name) == ["Git demo"])
         #expect(store.cursor == 0)
         #expect(h.clipboard == Seed.gitDemo[0])
-        let saved = try #require(h.persistence.loadLists())
+        let saved = try #require(try h.persistence.loadLists())
         #expect(saved == store.lists)
     }
 
@@ -47,7 +47,7 @@ struct AppStoreTests {
         store.advance()
         store.newList()
 
-        let saved = try #require(h.persistence.loadLists())
+        let saved = try #require(try h.persistence.loadLists())
         #expect(saved.count == 2)
         #expect(saved[0].cursor == 1)
     }
@@ -65,6 +65,159 @@ struct AppStoreTests {
         #expect(second.accent == .rust)
         #expect(second.endBehaviour == .loop)
         #expect(second.density == .compact)
+    }
+
+    // MARK: - A lists file that can't be read
+
+    private let damaged = Data("[{ not json".utf8)
+
+    @Test("A damaged save file is kept, byte for byte, and the app starts fresh")
+    func damagedFileIsKept() throws {
+        let h = Harness()
+        defer { h.cleanUp() }
+        try h.write(damaged, to: "lists.json")
+
+        let store = h.makeStore()
+        #expect(h.contents(of: "lists.unreadable.json") == damaged)
+        #expect(store.lists.map(\.name) == ["Git demo"])
+        #expect(try h.persistence.loadLists() == store.lists)
+    }
+
+    @Test("Keeping a damaged file never overwrites one kept earlier")
+    func earlierKeptFileSurvives() throws {
+        let h = Harness()
+        defer { h.cleanUp() }
+        let earlier = Data("earlier".utf8)
+        try h.write(earlier, to: "lists.unreadable.json")
+        try h.write(damaged, to: "lists.json")
+
+        _ = h.makeStore()
+        #expect(h.contents(of: "lists.unreadable.json") == earlier)
+        #expect(h.contents(of: "lists.unreadable-2.json") == damaged)
+    }
+
+    @Test("The alert names the reason and where the damaged file was kept")
+    func alertForKeptFile() throws {
+        let h = Harness()
+        defer { h.cleanUp() }
+        try h.write(damaged, to: "lists.json")
+
+        let failure = try #require(h.makeStore().loadFailure)
+        #expect(!failure.reason.isEmpty)
+        #expect(failure.explanation.contains(failure.reason))
+        #expect(failure.explanation.contains(h.directory.appendingPathComponent("lists.unreadable.json").path))
+    }
+
+    @Test("A damaged file that can't be renamed is never written to")
+    func unmovableFileIsLeftAlone() throws {
+        let h = Harness()
+        defer { h.cleanUp() }
+        try h.write(damaged, to: "lists.json")
+        try h.setFolderWritable(false)
+        let store = h.makeStore()
+        // Writable again, so only the app's own restraint protects the file.
+        try h.setFolderWritable(true)
+
+        store.advance()
+        #expect(h.contents(of: "lists.json") == damaged)
+        #expect(store.cursor == 1)
+        #expect(store.statusNote == "Not saved — changes will be lost when you quit")
+        #expect(store.loadFailure?.explanation.contains("won't be saved") == true)
+    }
+
+    @Test("A kept file loads again once it is repaired and renamed back")
+    func restoredFile() throws {
+        let h = Harness()
+        defer { h.cleanUp() }
+        try h.write(damaged, to: "lists.json")
+        _ = h.makeStore()
+        let mine = [list(["x", "y"], name: "Mine", cursor: 1)]
+        try h.write(JSONEncoder().encode(mine), to: "lists.unreadable.json")
+        try FileManager.default.removeItem(at: h.persistence.url)
+        try FileManager.default.moveItem(
+            at: h.directory.appendingPathComponent("lists.unreadable.json"), to: h.persistence.url)
+
+        let store = h.makeStore()
+        #expect(store.lists == mine)
+        #expect(store.loadFailure == nil)
+    }
+
+    @Test("A valid file with no lists is loaded, not replaced")
+    func noLists() {
+        let h = Harness()
+        defer { h.cleanUp() }
+        h.save([])
+
+        let store = h.makeStore()
+        #expect(store.lists.isEmpty)
+        #expect(store.loadFailure == nil)
+    }
+
+    // MARK: - Saves that fail
+
+    /// Puts a plain file where the save folder belongs, so every save fails.
+    private func blockSaving(_ h: Harness) throws {
+        try FileManager.default.removeItem(at: h.directory)
+        try Data().write(to: h.directory)
+    }
+
+    @Test("A failed save is reported and the queue carries on")
+    func failedSave() throws {
+        let h = Harness()
+        defer { h.cleanUp() }
+        h.save([list(["a", "b"])])
+        let store = h.makeStore()
+        #expect(store.clipboardCaption == "Clipboard")
+        try blockSaving(h)
+
+        store.advance()
+        #expect(store.running)
+        #expect(h.clipboard == "b")
+        #expect(store.statusNote == "Not saved — changes will be lost when you quit")
+        #expect(store.clipboardCaption == "Clipboard · not saved")
+    }
+
+    @Test("The next save that works catches up and clears the report")
+    func savingRecovers() throws {
+        let h = Harness()
+        defer { h.cleanUp() }
+        h.save([list(["a", "b", "c"])])
+        let store = h.makeStore()
+        try blockSaving(h)
+        store.newList()
+        try FileManager.default.removeItem(at: h.directory)
+
+        store.newList()
+        #expect(try h.persistence.loadLists() == store.lists)
+        #expect(store.lists.count == 3)
+        #expect(store.statusNote == "Queue holds the clipboard")
+        #expect(store.clipboardCaption == "Clipboard")
+    }
+
+    @Test("Not saved is shown while parked, at the end of a list and on an empty list")
+    func notSavedInEveryState() throws {
+        let h = Harness()
+        defer { h.cleanUp() }
+        h.save([list(["a", "b"])])
+        let store = h.makeStore()
+        store.endBehaviour = .stop
+        try blockSaving(h)
+        let notSaved = "Not saved — changes will be lost when you quit"
+
+        store.advance()
+        h.userCopies("mine")
+        store.pollPasteboard()
+        #expect(!store.running)
+        #expect(store.statusNote == notSaved)
+        #expect(store.primaryButtonLabel == "Resume")
+
+        store.advance()
+        #expect(store.parkReason == .endOfList)
+        #expect(store.statusNote == notSaved)
+
+        store.newList()
+        #expect(store.itemCount == 0)
+        #expect(store.statusNote == notSaved)
     }
 
     // MARK: - Advancing

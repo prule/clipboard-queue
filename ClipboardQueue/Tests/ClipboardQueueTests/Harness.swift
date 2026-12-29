@@ -28,7 +28,27 @@ struct Harness {
 
     /// Writes `lists` as the save file, as if a previous launch had saved them.
     func save(_ lists: [ClipList]) {
-        persistence.saveLists(lists)
+        do {
+            try persistence.saveLists(lists)
+        } catch {
+            preconditionFailure("Could not write the save file: \(error)")
+        }
+    }
+
+    /// The bytes of a file in the save folder, or `nil` when there is none.
+    func contents(of name: String) -> Data? {
+        FileManager.default.contents(atPath: directory.appendingPathComponent(name).path)
+    }
+
+    /// Writes raw bytes to a file in the save folder.
+    func write(_ data: Data, to name: String) throws {
+        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+        try data.write(to: directory.appendingPathComponent(name))
+    }
+
+    /// Makes the save folder read-only, or writable again.
+    func setFolderWritable(_ writable: Bool) throws {
+        try FileManager.default.setAttributes([.posixPermissions: writable ? 0o755 : 0o555], ofItemAtPath: directory.path)
     }
 
     func makeStore() -> AppStore {

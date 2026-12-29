@@ -41,7 +41,7 @@ The bundle is ad-hoc signed, which is enough on the developer's own Mac. Before 
 
 Gaps to close, not choices; do not copy them.
 
-- Failed loads, saves and hot-key registrations are hidden, and an unreadable `lists.json` is replaced by the starter list.
+- A hot key that can't be registered is only logged.
 - Icon-only controls have no `accessibilityLabel`, and the window buttons are drawn, not standard.
 - No "Send Feedback…" item, and About shows a fixed version.
 - `AppStore` and `HotKeyCenter` are singletons.
