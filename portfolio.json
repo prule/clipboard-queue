@@ -1,0 +1,8 @@
+{
+  "name": "Clipboard Queue",
+  "description": "A macOS menu-bar app that feeds a prepared list to the clipboard one item at a time. Paste, press ⌃⌥→, and the next line is ready — made for live coding demos and screen recordings where nobody wants to watch you type.",
+  "github": "https://github.com/prule/clipboard-queue",
+  "screenshot": "screenshots/clipboard-queue.webp",
+  "screenshotAlt": "Clipboard Queue main window screenshot",
+  "order": 6
+}
