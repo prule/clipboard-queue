@@ -3,3 +3,6 @@ build
 .DS_Store
 .idea/
 coverage/
+
+# Session event logs; they hold prompt text.
+logs/
