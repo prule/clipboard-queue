@@ -14,6 +14,7 @@ rm -rf "$APP"
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
 cp "$BIN" "$APP/Contents/MacOS/ClipboardQueue"
 cp Resources/Info.plist "$APP/Contents/Info.plist"
+cp Resources/AppIcon.icns "$APP/Contents/Resources/"
 # The commit is the build number: the About panel shows it, and feedback carries it.
 /usr/libexec/PlistBuddy -c "Set :CFBundleVersion $(git describe --always --dirty 2>/dev/null || echo unknown)" "$APP/Contents/Info.plist"
 printf 'APPL????' > "$APP/Contents/PkgInfo"

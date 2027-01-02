@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2bbfae" />
+      <stop offset="1" stop-color="#0b6b70" />
+    </linearGradient>
+  </defs>
+  <rect x="100" y="100" width="824" height="824" rx="185" fill="url(#bg)" />
+  <g transform="translate(-24 -26)">
+    <!-- Clipboard with the next ones queued behind it -->
+    <rect x="402" y="296" width="380" height="460" rx="44" fill="#6fd3c8" />
+    <rect x="346" y="296" width="380" height="496" rx="44" fill="#b5ebe4" />
+    <rect x="290" y="296" width="380" height="532" rx="44" fill="#ffffff" />
+    <rect x="390" y="248" width="180" height="96" rx="32" fill="#084d52" />
+    <!-- The list: the current item, then the waiting ones -->
+    <rect x="338" y="412" width="284" height="92" rx="28" fill="#ffb627" />
+    <g stroke="#0e8288" stroke-width="36" stroke-linecap="round">
+      <path d="M364 588h232" />
+      <path d="M364 668h232" />
+      <path d="M364 748h140" />
+    </g>
+  </g>
+</svg>

@@ -10,6 +10,8 @@
     <string>ClipboardQueue</string>
     <key>CFBundleIdentifier</key>
     <string>co.local.clipboardqueue</string>
+    <key>CFBundleIconFile</key>
+    <string>AppIcon</string>
     <key>CFBundlePackageType</key>
     <string>APPL</string>
     <key>CFBundleShortVersionString</key>
